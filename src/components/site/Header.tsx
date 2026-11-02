@@ -39,8 +39,8 @@ export function Header() {
                 <Link
                   to={l.to}
                   activeOptions={{ exact: l.to === "/" }}
-                  className="rounded-full px-3 py-2 text-[0.84rem] font-medium text-foreground/80 transition-colors hover:text-primary data-[status=active]:text-primary"
-                  activeProps={{ "data-status": "active", className: "text-primary font-semibold" } as never}
+                  className="rounded-full px-3 py-2 text-[0.84rem] font-medium text-foreground/80 transition-colors hover:text-primary"
+                  activeProps={{ className: "!text-primary font-semibold" }}
                 >
                   {l.label}
                 </Link>
