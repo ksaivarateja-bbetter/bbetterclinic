@@ -1,0 +1,133 @@
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { AlertTriangle } from "lucide-react";
+import { getTreatment, TREATMENTS } from "@/data/treatments";
+import { getTherapy } from "@/data/therapies";
+import { DOCTORS } from "@/config/site";
+import { breadcrumbLd, seo } from "@/lib/seo";
+import { Button } from "@/components/ui/button";
+import { MedicalNote, PageHeader, Section, SectionHeading } from "@/components/site/Blocks";
+import { DoctorCard, TherapyCard } from "@/components/site/Cards";
+import { CallLink } from "@/components/site/ContactLinks";
+import { CtaBand } from "@/components/site/Sections";
+
+export const Route = createFileRoute("/treatments/$slug")({
+  loader: ({ params }) => {
+    const treatment = getTreatment(params.slug);
+    if (!treatment) throw notFound();
+    return { treatment };
+  },
+  head: ({ loaderData }) => {
+    if (!loaderData) return { meta: [{ title: "Page not found | BBETTER Ayurveda" }, { name: "robots", content: "noindex" }] };
+    const t = loaderData.treatment;
+    return {
+      ...seo({ title: t.seoTitle, description: t.seoDescription, path: `/treatments/${t.slug}` }),
+      scripts: [
+        breadcrumbLd([
+          { name: "Home", path: "/" },
+          { name: "Treatments", path: "/treatments" },
+          { name: t.name, path: `/treatments/${t.slug}` },
+        ]),
+      ],
+    };
+  },
+  component: TreatmentPage,
+});
+
+function TreatmentPage() {
+  const { treatment: t } = Route.useLoaderData();
+  const therapies = t.relatedTherapies.map(getTherapy).filter((x): x is NonNullable<typeof x> => !!x);
+  const others = TREATMENTS.filter((x) => x.slug !== t.slug);
+
+  return (
+    <>
+      <PageHeader
+        crumbs={[{ label: "Home", to: "/" }, { label: "Treatments", to: "/treatments" }, { label: t.name }]}
+        eyebrow={t.name}
+        title={t.h1}
+        intro={t.intro}
+      >
+        <Button asChild variant="gold" size="lg">
+          <Link to="/book-appointment">Book a Consultation</Link>
+        </Button>
+        <CallLink location={`treatment_${t.slug}`} variant="outline-light" size="lg" />
+      </PageHeader>
+
+      <Section>
+        <div className="grid gap-14 lg:grid-cols-[1.4fr_1fr]">
+          <div className="prose-clinic">
+            <h2 className="!mt-0">Concerns we consult on</h2>
+            <ul className="not-prose mt-5 grid gap-3 sm:grid-cols-2">
+              {t.conditions.map((c) => (
+                <li key={c} className="rounded-2xl border bg-card px-5 py-4 font-serif text-xl text-primary-deep">
+                  {c}
+                </li>
+              ))}
+            </ul>
+            <h2>How our doctors approach it</h2>
+            {t.body.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+            <ul>
+              {t.approach.map((a) => (
+                <li key={a}>{a}</li>
+              ))}
+            </ul>
+          </div>
+          <aside className="space-y-6 lg:sticky lg:top-28 lg:self-start">
+            <MedicalNote />
+            {t.seekUrgentCare && (
+              <div className="flex gap-3 rounded-2xl border border-destructive/30 bg-destructive/5 p-5 text-sm leading-relaxed">
+                <AlertTriangle className="mt-0.5 size-5 shrink-0 text-destructive" aria-hidden />
+                <p>
+                  <strong className="font-semibold text-primary-deep">When to seek urgent care: </strong>
+                  {t.seekUrgentCare} In an emergency, call 108.
+                </p>
+              </div>
+            )}
+          </aside>
+        </div>
+      </Section>
+
+      {therapies.length > 0 && (
+        <Section className="bg-surface">
+          <SectionHeading
+            eyebrow="Therapies"
+            title="Therapies That May Be Considered"
+            sub="Only where the doctor finds them suitable after assessment."
+          />
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {therapies.map((th) => (
+              <TherapyCard key={th.slug} therapy={th} />
+            ))}
+          </div>
+        </Section>
+      )}
+
+      <Section>
+        <SectionHeading eyebrow="Consult" title="Our Doctors" />
+        <div className="grid gap-6 md:grid-cols-3">
+          {DOCTORS.map((d) => (
+            <DoctorCard key={d.id} doctor={d} />
+          ))}
+        </div>
+        <div className="mt-16 border-t pt-10">
+          <p className="eyebrow mb-4">Other consultation areas</p>
+          <ul className="flex flex-wrap gap-2">
+            {others.map((o) => (
+              <li key={o.slug}>
+                <Link
+                  to="/treatments/$slug"
+                  params={{ slug: o.slug }}
+                  className="inline-block rounded-full border px-4 py-2 text-sm text-primary hover:border-primary"
+                >
+                  {o.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Section>
+      <CtaBand />
+    </>
+  );
+}
