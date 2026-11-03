@@ -10,7 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutUsRouteImport } from './routes/about-us'
+import { Route as BookAppointmentRouteImport } from './routes/book-appointment'
+import { Route as ContactUsRouteImport } from './routes/contact-us'
+import { Route as MedicalDisclaimerRouteImport } from './routes/medical-disclaimer'
+import { Route as OurClinicsRouteImport } from './routes/our-clinics'
 import { Route as OurDoctorsRouteImport } from './routes/our-doctors'
+import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as TermsAndConditionsRouteImport } from './routes/terms-and-conditions'
+import { Route as BlogIndexRouteImport } from './routes/blog.index'
+import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
+import { Route as ClinicSlugRouteImport } from './routes/clinic.$slug'
 import { Route as DoctorsSlugRouteImport } from './routes/doctors.$slug'
 import { Route as TherapiesIndexRouteImport } from './routes/therapies.index'
 import { Route as TherapiesSlugRouteImport } from './routes/therapies.$slug'
@@ -22,9 +33,64 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutUsRoute = AboutUsRouteImport.update({
+  id: '/about-us',
+  path: '/about-us',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BookAppointmentRoute = BookAppointmentRouteImport.update({
+  id: '/book-appointment',
+  path: '/book-appointment',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactUsRoute = ContactUsRouteImport.update({
+  id: '/contact-us',
+  path: '/contact-us',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MedicalDisclaimerRoute = MedicalDisclaimerRouteImport.update({
+  id: '/medical-disclaimer',
+  path: '/medical-disclaimer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OurClinicsRoute = OurClinicsRouteImport.update({
+  id: '/our-clinics',
+  path: '/our-clinics',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OurDoctorsRoute = OurDoctorsRouteImport.update({
   id: '/our-doctors',
   path: '/our-doctors',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
+  id: '/privacy-policy',
+  path: '/privacy-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsAndConditionsRoute = TermsAndConditionsRouteImport.update({
+  id: '/terms-and-conditions',
+  path: '/terms-and-conditions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClinicSlugRoute = ClinicSlugRouteImport.update({
+  id: '/clinic/$slug',
+  path: '/clinic/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DoctorsSlugRoute = DoctorsSlugRouteImport.update({
@@ -55,29 +121,62 @@ const TreatmentsSlugRoute = TreatmentsSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about-us': typeof AboutUsRoute
+  '/book-appointment': typeof BookAppointmentRoute
+  '/contact-us': typeof ContactUsRoute
+  '/medical-disclaimer': typeof MedicalDisclaimerRoute
+  '/our-clinics': typeof OurClinicsRoute
   '/our-doctors': typeof OurDoctorsRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/terms-and-conditions': typeof TermsAndConditionsRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/clinic/$slug': typeof ClinicSlugRoute
   '/doctors/$slug': typeof DoctorsSlugRoute
   '/therapies/$slug': typeof TherapiesSlugRoute
   '/treatments/$slug': typeof TreatmentsSlugRoute
+  '/blog/': typeof BlogIndexRoute
   '/therapies/': typeof TherapiesIndexRoute
   '/treatments/': typeof TreatmentsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about-us': typeof AboutUsRoute
+  '/book-appointment': typeof BookAppointmentRoute
+  '/contact-us': typeof ContactUsRoute
+  '/medical-disclaimer': typeof MedicalDisclaimerRoute
+  '/our-clinics': typeof OurClinicsRoute
   '/our-doctors': typeof OurDoctorsRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/terms-and-conditions': typeof TermsAndConditionsRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/clinic/$slug': typeof ClinicSlugRoute
   '/doctors/$slug': typeof DoctorsSlugRoute
   '/therapies/$slug': typeof TherapiesSlugRoute
   '/treatments/$slug': typeof TreatmentsSlugRoute
+  '/blog': typeof BlogIndexRoute
   '/therapies': typeof TherapiesIndexRoute
   '/treatments': typeof TreatmentsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about-us': typeof AboutUsRoute
+  '/book-appointment': typeof BookAppointmentRoute
+  '/contact-us': typeof ContactUsRoute
+  '/medical-disclaimer': typeof MedicalDisclaimerRoute
+  '/our-clinics': typeof OurClinicsRoute
   '/our-doctors': typeof OurDoctorsRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/terms-and-conditions': typeof TermsAndConditionsRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/clinic/$slug': typeof ClinicSlugRoute
   '/doctors/$slug': typeof DoctorsSlugRoute
   '/therapies/$slug': typeof TherapiesSlugRoute
   '/treatments/$slug': typeof TreatmentsSlugRoute
+  '/blog/': typeof BlogIndexRoute
   '/therapies/': typeof TherapiesIndexRoute
   '/treatments/': typeof TreatmentsIndexRoute
 }
@@ -85,38 +184,82 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/about-us'
+    | '/book-appointment'
+    | '/contact-us'
+    | '/medical-disclaimer'
+    | '/our-clinics'
     | '/our-doctors'
+    | '/privacy-policy'
+    | '/sitemap.xml'
+    | '/terms-and-conditions'
+    | '/blog/$slug'
+    | '/clinic/$slug'
     | '/doctors/$slug'
     | '/therapies/$slug'
     | '/treatments/$slug'
+    | '/blog/'
     | '/therapies/'
     | '/treatments/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/about-us'
+    | '/book-appointment'
+    | '/contact-us'
+    | '/medical-disclaimer'
+    | '/our-clinics'
     | '/our-doctors'
+    | '/privacy-policy'
+    | '/sitemap.xml'
+    | '/terms-and-conditions'
+    | '/blog/$slug'
+    | '/clinic/$slug'
     | '/doctors/$slug'
     | '/therapies/$slug'
     | '/treatments/$slug'
+    | '/blog'
     | '/therapies'
     | '/treatments'
   id:
     | '__root__'
     | '/'
+    | '/about-us'
+    | '/book-appointment'
+    | '/contact-us'
+    | '/medical-disclaimer'
+    | '/our-clinics'
     | '/our-doctors'
+    | '/privacy-policy'
+    | '/sitemap.xml'
+    | '/terms-and-conditions'
+    | '/blog/$slug'
+    | '/clinic/$slug'
     | '/doctors/$slug'
     | '/therapies/$slug'
     | '/treatments/$slug'
+    | '/blog/'
     | '/therapies/'
     | '/treatments/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutUsRoute: typeof AboutUsRoute
+  BookAppointmentRoute: typeof BookAppointmentRoute
+  ContactUsRoute: typeof ContactUsRoute
+  MedicalDisclaimerRoute: typeof MedicalDisclaimerRoute
+  OurClinicsRoute: typeof OurClinicsRoute
   OurDoctorsRoute: typeof OurDoctorsRoute
+  PrivacyPolicyRoute: typeof PrivacyPolicyRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  TermsAndConditionsRoute: typeof TermsAndConditionsRoute
+  BlogSlugRoute: typeof BlogSlugRoute
+  ClinicSlugRoute: typeof ClinicSlugRoute
   DoctorsSlugRoute: typeof DoctorsSlugRoute
   TherapiesSlugRoute: typeof TherapiesSlugRoute
   TreatmentsSlugRoute: typeof TreatmentsSlugRoute
+  BlogIndexRoute: typeof BlogIndexRoute
   TherapiesIndexRoute: typeof TherapiesIndexRoute
   TreatmentsIndexRoute: typeof TreatmentsIndexRoute
 }
@@ -130,11 +273,88 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about-us': {
+      id: '/about-us'
+      path: '/about-us'
+      fullPath: '/about-us'
+      preLoaderRoute: typeof AboutUsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/book-appointment': {
+      id: '/book-appointment'
+      path: '/book-appointment'
+      fullPath: '/book-appointment'
+      preLoaderRoute: typeof BookAppointmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact-us': {
+      id: '/contact-us'
+      path: '/contact-us'
+      fullPath: '/contact-us'
+      preLoaderRoute: typeof ContactUsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/medical-disclaimer': {
+      id: '/medical-disclaimer'
+      path: '/medical-disclaimer'
+      fullPath: '/medical-disclaimer'
+      preLoaderRoute: typeof MedicalDisclaimerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/our-clinics': {
+      id: '/our-clinics'
+      path: '/our-clinics'
+      fullPath: '/our-clinics'
+      preLoaderRoute: typeof OurClinicsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/our-doctors': {
       id: '/our-doctors'
       path: '/our-doctors'
       fullPath: '/our-doctors'
       preLoaderRoute: typeof OurDoctorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy-policy': {
+      id: '/privacy-policy'
+      path: '/privacy-policy'
+      fullPath: '/privacy-policy'
+      preLoaderRoute: typeof PrivacyPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms-and-conditions': {
+      id: '/terms-and-conditions'
+      path: '/terms-and-conditions'
+      fullPath: '/terms-and-conditions'
+      preLoaderRoute: typeof TermsAndConditionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/clinic/$slug': {
+      id: '/clinic/$slug'
+      path: '/clinic/$slug'
+      fullPath: '/clinic/$slug'
+      preLoaderRoute: typeof ClinicSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/doctors/$slug': {
@@ -177,10 +397,21 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutUsRoute: AboutUsRoute,
+  BookAppointmentRoute: BookAppointmentRoute,
+  ContactUsRoute: ContactUsRoute,
+  MedicalDisclaimerRoute: MedicalDisclaimerRoute,
+  OurClinicsRoute: OurClinicsRoute,
   OurDoctorsRoute: OurDoctorsRoute,
+  PrivacyPolicyRoute: PrivacyPolicyRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
+  TermsAndConditionsRoute: TermsAndConditionsRoute,
+  BlogSlugRoute: BlogSlugRoute,
+  ClinicSlugRoute: ClinicSlugRoute,
   DoctorsSlugRoute: DoctorsSlugRoute,
   TherapiesSlugRoute: TherapiesSlugRoute,
   TreatmentsSlugRoute: TreatmentsSlugRoute,
+  BlogIndexRoute: BlogIndexRoute,
   TherapiesIndexRoute: TherapiesIndexRoute,
   TreatmentsIndexRoute: TreatmentsIndexRoute,
 }

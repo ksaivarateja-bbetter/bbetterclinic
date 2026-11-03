@@ -154,7 +154,7 @@ function RootComponent() {
         Skip to content
       </a>
       <Header />
-      <main id="main" className="pb-16 md:pb-0">
+      <main id="main">
         <Outlet />
       </main>
       <Footer />

@@ -8,3 +8,11 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+# Project rules
+
+- Clinic, branch, doctor and contact details live only in `src/config/site.ts`; content (therapies, treatments, blog, FAQ) lives in `src/data/*`. Why: one place to update facts, pages render from data.
+- Detail pages use dynamic routes (`doctors.$slug`, `therapies.$slug`, `treatments.$slug`, `clinic.$slug`, `blog.$slug`) driven by that data. Why: reusable templates, no duplicated pages.
+- Appointment validation is shared in `src/lib/appointment.ts` (client + server); `src/lib/appointment.functions.ts` forwards leads to a Google Apps Script web app using server secrets `APPS_SCRIPT_URL` and `APPS_SCRIPT_SECRET`. Script source: `docs/google-apps-script.gs`. Why: no credentials in the browser; success shown only after the sheet confirms.
+- Analytics go through `trackEvent` in `src/lib/analytics.ts`, which only forwards branch/doctor/location ids. Why: never send patient data to analytics.
+- Page metadata uses the `seo()` helper in `src/lib/seo.ts`; canonical URLs need `VITE_SITE_URL`. Why: unique per-page tags from one place.
