@@ -10,7 +10,12 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutUsRouteImport } from './routes/about-us'
+import { Route as BookAppointmentRouteImport } from './routes/book-appointment'
+import { Route as ContactUsRouteImport } from './routes/contact-us'
+import { Route as OurClinicsRouteImport } from './routes/our-clinics'
 import { Route as OurDoctorsRouteImport } from './routes/our-doctors'
+import { Route as ClinicSlugRouteImport } from './routes/clinic.$slug'
 import { Route as DoctorsSlugRouteImport } from './routes/doctors.$slug'
 import { Route as TherapiesIndexRouteImport } from './routes/therapies.index'
 import { Route as TherapiesSlugRouteImport } from './routes/therapies.$slug'
@@ -22,9 +27,34 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutUsRoute = AboutUsRouteImport.update({
+  id: '/about-us',
+  path: '/about-us',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BookAppointmentRoute = BookAppointmentRouteImport.update({
+  id: '/book-appointment',
+  path: '/book-appointment',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactUsRoute = ContactUsRouteImport.update({
+  id: '/contact-us',
+  path: '/contact-us',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OurClinicsRoute = OurClinicsRouteImport.update({
+  id: '/our-clinics',
+  path: '/our-clinics',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OurDoctorsRoute = OurDoctorsRouteImport.update({
   id: '/our-doctors',
   path: '/our-doctors',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClinicSlugRoute = ClinicSlugRouteImport.update({
+  id: '/clinic/$slug',
+  path: '/clinic/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DoctorsSlugRoute = DoctorsSlugRouteImport.update({
@@ -55,7 +85,12 @@ const TreatmentsSlugRoute = TreatmentsSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about-us': typeof AboutUsRoute
+  '/book-appointment': typeof BookAppointmentRoute
+  '/contact-us': typeof ContactUsRoute
+  '/our-clinics': typeof OurClinicsRoute
   '/our-doctors': typeof OurDoctorsRoute
+  '/clinic/$slug': typeof ClinicSlugRoute
   '/doctors/$slug': typeof DoctorsSlugRoute
   '/therapies/$slug': typeof TherapiesSlugRoute
   '/treatments/$slug': typeof TreatmentsSlugRoute
@@ -64,7 +99,12 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about-us': typeof AboutUsRoute
+  '/book-appointment': typeof BookAppointmentRoute
+  '/contact-us': typeof ContactUsRoute
+  '/our-clinics': typeof OurClinicsRoute
   '/our-doctors': typeof OurDoctorsRoute
+  '/clinic/$slug': typeof ClinicSlugRoute
   '/doctors/$slug': typeof DoctorsSlugRoute
   '/therapies/$slug': typeof TherapiesSlugRoute
   '/treatments/$slug': typeof TreatmentsSlugRoute
@@ -74,7 +114,12 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about-us': typeof AboutUsRoute
+  '/book-appointment': typeof BookAppointmentRoute
+  '/contact-us': typeof ContactUsRoute
+  '/our-clinics': typeof OurClinicsRoute
   '/our-doctors': typeof OurDoctorsRoute
+  '/clinic/$slug': typeof ClinicSlugRoute
   '/doctors/$slug': typeof DoctorsSlugRoute
   '/therapies/$slug': typeof TherapiesSlugRoute
   '/treatments/$slug': typeof TreatmentsSlugRoute
@@ -85,7 +130,12 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/about-us'
+    | '/book-appointment'
+    | '/contact-us'
+    | '/our-clinics'
     | '/our-doctors'
+    | '/clinic/$slug'
     | '/doctors/$slug'
     | '/therapies/$slug'
     | '/treatments/$slug'
@@ -94,7 +144,12 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/about-us'
+    | '/book-appointment'
+    | '/contact-us'
+    | '/our-clinics'
     | '/our-doctors'
+    | '/clinic/$slug'
     | '/doctors/$slug'
     | '/therapies/$slug'
     | '/treatments/$slug'
@@ -103,7 +158,12 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/about-us'
+    | '/book-appointment'
+    | '/contact-us'
+    | '/our-clinics'
     | '/our-doctors'
+    | '/clinic/$slug'
     | '/doctors/$slug'
     | '/therapies/$slug'
     | '/treatments/$slug'
@@ -113,7 +173,12 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutUsRoute: typeof AboutUsRoute
+  BookAppointmentRoute: typeof BookAppointmentRoute
+  ContactUsRoute: typeof ContactUsRoute
+  OurClinicsRoute: typeof OurClinicsRoute
   OurDoctorsRoute: typeof OurDoctorsRoute
+  ClinicSlugRoute: typeof ClinicSlugRoute
   DoctorsSlugRoute: typeof DoctorsSlugRoute
   TherapiesSlugRoute: typeof TherapiesSlugRoute
   TreatmentsSlugRoute: typeof TreatmentsSlugRoute
@@ -130,11 +195,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about-us': {
+      id: '/about-us'
+      path: '/about-us'
+      fullPath: '/about-us'
+      preLoaderRoute: typeof AboutUsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/book-appointment': {
+      id: '/book-appointment'
+      path: '/book-appointment'
+      fullPath: '/book-appointment'
+      preLoaderRoute: typeof BookAppointmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact-us': {
+      id: '/contact-us'
+      path: '/contact-us'
+      fullPath: '/contact-us'
+      preLoaderRoute: typeof ContactUsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/our-clinics': {
+      id: '/our-clinics'
+      path: '/our-clinics'
+      fullPath: '/our-clinics'
+      preLoaderRoute: typeof OurClinicsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/our-doctors': {
       id: '/our-doctors'
       path: '/our-doctors'
       fullPath: '/our-doctors'
       preLoaderRoute: typeof OurDoctorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/clinic/$slug': {
+      id: '/clinic/$slug'
+      path: '/clinic/$slug'
+      fullPath: '/clinic/$slug'
+      preLoaderRoute: typeof ClinicSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/doctors/$slug': {
@@ -177,7 +277,12 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutUsRoute: AboutUsRoute,
+  BookAppointmentRoute: BookAppointmentRoute,
+  ContactUsRoute: ContactUsRoute,
+  OurClinicsRoute: OurClinicsRoute,
   OurDoctorsRoute: OurDoctorsRoute,
+  ClinicSlugRoute: ClinicSlugRoute,
   DoctorsSlugRoute: DoctorsSlugRoute,
   TherapiesSlugRoute: TherapiesSlugRoute,
   TreatmentsSlugRoute: TreatmentsSlugRoute,
