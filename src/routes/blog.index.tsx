@@ -5,6 +5,12 @@ import { breadcrumbLd, seo } from "@/lib/seo";
 import { PageHeader, Section } from "@/components/site/Blocks";
 import { CtaBand } from "@/components/site/Sections";
 
+function formatDate(iso: string) {
+  const [y, m, d] = iso.split("-").map(Number);
+  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  return `${d} ${months[m - 1]} ${y}`;
+}
+
 export const Route = createFileRoute("/blog/")({
   head: () => ({
     ...seo({
@@ -18,11 +24,6 @@ export const Route = createFileRoute("/blog/")({
   component: BlogIndex,
 });
 
-export function formatDate(iso: string) {
-  const [y, m, d] = iso.split("-").map(Number);
-  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  return `${d} ${months[m - 1]} ${y}`;
-}
 
 function BlogIndex() {
   const [featured, ...rest] = BLOG_POSTS;
