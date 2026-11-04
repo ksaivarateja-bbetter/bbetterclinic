@@ -2,14 +2,14 @@ import { Link } from "@tanstack/react-router";
 import { CalendarCheck, Phone } from "lucide-react";
 import { CallLink, WhatsAppLink, WhatsAppIcon } from "./ContactLinks";
 
-/** Floating WhatsApp button (all pages) + persistent mobile action bar. */
+/** Floating WhatsApp button (desktop only, lg+) + persistent mobile action bar. */
 export function FloatingActions() {
   return (
     <>
       <WhatsAppLink
         unstyled
         location="floating"
-        className="fixed bottom-20 right-4 z-40 grid size-14 place-items-center rounded-full bg-whatsapp text-whatsapp-foreground shadow-lift transition-transform hover:scale-105 md:bottom-6 md:right-6"
+        className="fixed bottom-6 right-6 z-40 hidden size-14 place-items-center rounded-full bg-whatsapp text-whatsapp-foreground shadow-lift transition-transform hover:scale-105 lg:grid"
       >
         <WhatsAppIcon className="size-7" />
         <span className="sr-only">Chat on WhatsApp</span>

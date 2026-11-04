@@ -11,8 +11,10 @@
  */
 
 @theme inline {
-  --font-serif: "Cormorant Garamond", "Georgia", serif;
-  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  /* Google Sans: headings, logo text and UI. Roboto: body and long-form text. */
+  --font-serif: "Google Sans", "Product Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Google Sans", "Product Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Roboto", ui-sans-serif, system-ui, "Segoe UI", Arial, sans-serif;
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -152,7 +154,6 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
-    font-feature-settings: "ss01";
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
   }
@@ -161,11 +162,37 @@
   h2,
   h3,
   h4 {
-    font-family: var(--font-serif);
+    font-family: var(--font-display);
     font-weight: 500;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.02em;
     color: var(--color-primary-deep);
     text-wrap: balance;
+  }
+
+  h1 {
+    font-weight: 700;
+  }
+
+  h2 {
+    font-weight: 600;
+  }
+
+  /* UI elements use Google Sans */
+  button,
+  input,
+  select,
+  textarea,
+  label,
+  nav,
+  [role="tab"],
+  [role="option"],
+  [role="menuitem"],
+  [data-slot="badge"],
+  [data-slot="button"],
+  [data-slot="select-trigger"],
+  [data-slot="select-item"],
+  .font-ui {
+    font-family: var(--font-display);
   }
 
   ::selection {
@@ -186,7 +213,7 @@
 
 /* Small uppercase label used above section headings */
 @utility eyebrow {
-  font-family: var(--font-sans);
+  font-family: var(--font-display);
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.22em;
