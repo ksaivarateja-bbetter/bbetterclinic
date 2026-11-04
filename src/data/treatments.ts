@@ -1,7 +1,21 @@
+export type ConcernIcon =
+  | "bone"
+  | "leaf"
+  | "sparkles"
+  | "activity"
+  | "sun"
+  | "heart"
+  | "heart-pulse"
+  | "gauge"
+  | "brain"
+  | "moon"
+  | "shield"
+  | "flower";
+
 export interface TreatmentCategory {
   slug: string;
   name: string;
-  icon: "bone" | "leaf" | "sparkles" | "activity" | "sun" | "heart";
+  icon: ConcernIcon;
   intro: string;
   conditions: string[];
   seoTitle: string;
@@ -11,6 +25,8 @@ export interface TreatmentCategory {
   approach: string[];
   relatedTherapies: string[];
   seekUrgentCare?: string;
+  /** Shown for conditions that need ongoing conventional monitoring. */
+  monitoringNote?: string;
 }
 
 export const TREATMENTS: TreatmentCategory[] = [
@@ -161,6 +177,141 @@ export const TREATMENTS: TreatmentCategory[] = [
     relatedTherapies: ["nasya", "shirodhara", "panchakarma"],
     seekUrgentCare:
       "Seek urgent medical care for the 'worst headache of your life', headache with weakness or confusion, very high or very low blood sugar, or heavy bleeding.",
+  },
+  {
+    slug: "heart-circulatory-health",
+    name: "Heart and Circulatory Health",
+    icon: "heart-pulse",
+    intro: "Supportive consultations for blood pressure, cholesterol, uric acid and circulation concerns.",
+    conditions: ["High Blood Pressure", "High Cholesterol", "High Uric Acid", "Circulation Problems"],
+    h1: "Supportive Ayurvedic Consultation for Heart & Circulatory Health",
+    seoTitle: "Ayurvedic Support for Blood Pressure & Cholesterol | BBETTER Ayurveda Hyderabad",
+    seoDescription:
+      "Supportive Ayurvedic consultations for blood pressure, cholesterol, uric acid and circulation concerns at BBETTER Ayurveda, Kukatpally & Nallagandla.",
+    body: [
+      "Blood pressure, cholesterol and uric acid levels are closely linked with diet, activity, sleep and stress. During the consultation, the doctor reviews your recent reports, current medicines and daily routine.",
+      "Ayurvedic care for these concerns is offered as support alongside your ongoing medical treatment — not as a replacement. Recommendations may include diet and lifestyle guidance and, where suitable, Ayurvedic medicines.",
+    ],
+    approach: [
+      "Review of recent blood tests, BP readings and current medicines",
+      "Diet, activity, sleep and stress assessment",
+      "Supportive recommendations where suitable",
+      "Follow-up, with continued monitoring by your treating physician",
+    ],
+    relatedTherapies: ["abhyanga", "panchakarma"],
+    monitoringNote:
+      "Please continue regular BP, cholesterol and uric acid monitoring with your physician or cardiologist, and do not stop or change prescribed medicines without their advice.",
+    seekUrgentCare:
+      "Seek emergency care immediately for chest pain, breathlessness, fainting, sudden weakness on one side of the body, or a very high BP reading with headache or blurred vision.",
+  },
+  {
+    slug: "metabolic-health",
+    name: "Metabolic Health",
+    icon: "gauge",
+    intro: "Supportive consultations for diabetes, weight, thyroid and metabolic concerns.",
+    conditions: [
+      "Type 2 Diabetes",
+      "Overweight / Obesity",
+      "Abdominal Fat",
+      "Thyroid Disorders",
+      "Insulin Resistance",
+      "Metabolic Syndrome",
+    ],
+    h1: "Supportive Ayurvedic Consultation for Metabolic Health",
+    seoTitle: "Ayurvedic Support for Diabetes, Weight & Thyroid | BBETTER Ayurveda Hyderabad",
+    seoDescription:
+      "Supportive Ayurvedic consultations for type 2 diabetes, weight, thyroid and metabolic concerns with MD Ayurveda doctors in Kukatpally & Nallagandla.",
+    body: [
+      "Metabolic concerns such as type 2 diabetes, weight gain and thyroid imbalance usually develop over time and are influenced by diet, activity, sleep and stress. The doctor starts with your reports, current medicines and daily routine.",
+      "Ayurvedic recommendations — diet, routine, activity and, where suitable, medicines — are offered as support alongside your existing medical care. Results vary from person to person.",
+    ],
+    approach: [
+      "Review of HbA1c, thyroid, lipid and other recent reports",
+      "Diet, activity and routine assessment",
+      "Supportive, individual recommendations",
+      "Regular follow-up alongside your physician's monitoring",
+    ],
+    relatedTherapies: ["panchakarma", "abhyanga", "virechana"],
+    monitoringNote:
+      "Keep testing blood sugar and thyroid levels as advised by your physician or endocrinologist. Never stop or reduce diabetes or thyroid medicines without your treating doctor's advice.",
+    seekUrgentCare:
+      "Seek urgent medical care for very high or very low blood sugar, confusion, fainting, excessive thirst with vomiting, or a rapid heartbeat.",
+  },
+  {
+    slug: "neurological-pain-concerns",
+    name: "Neurological and Pain Concerns",
+    icon: "brain",
+    intro: "Consultations for sciatica, migraine, headaches and numbness or tingling.",
+    conditions: ["Sciatica", "Migraine", "Numbness / Tingling", "Frequent Headaches"],
+    h1: "Ayurvedic Consultation for Sciatica, Migraine & Nerve-related Discomfort",
+    seoTitle: "Ayurvedic Consultation for Sciatica & Migraine | BBETTER Ayurveda Hyderabad",
+    seoDescription:
+      "Consult MD Ayurveda doctors in Hyderabad about sciatica, migraine, frequent headaches and numbness or tingling. Kukatpally & Nallagandla clinics.",
+    body: [
+      "Radiating leg pain, recurring headaches and tingling can have many causes. Our doctors take a careful history, review any scans or neurologist reports, and look at triggers such as posture, sleep, screen time and stress.",
+      "Depending on the assessment, the doctor may suggest Ayurvedic medicines, routine guidance and, where suitable, therapies such as Kati Basti, Nasya or Shirodhara. Some symptoms need neurological evaluation first, and the doctor will advise you if so.",
+    ],
+    approach: [
+      "Detailed history and review of scans or reports",
+      "Identification of possible triggers",
+      "Individual recommendations, which may include therapies",
+      "Follow-up and referral where further evaluation is needed",
+    ],
+    relatedTherapies: ["kati-basti", "nasya", "shirodhara", "abhyanga"],
+    seekUrgentCare:
+      "Seek emergency care for a sudden severe headache, headache with fever and stiff neck, sudden weakness, slurred speech, or loss of bladder or bowel control.",
+  },
+  {
+    slug: "mens-health",
+    name: "Men's Health",
+    icon: "shield",
+    intro: "Private consultations for prostate and sexual health concerns.",
+    conditions: ["Prostate Problems", "Sexual Health Concerns"],
+    h1: "Confidential Ayurvedic Consultation for Men's Health",
+    seoTitle: "Ayurvedic Men's Health Consultation | BBETTER Ayurveda Hyderabad",
+    seoDescription:
+      "Confidential Ayurvedic consultations for prostate and sexual health concerns with experienced doctors at BBETTER Ayurveda, Kukatpally & Nallagandla.",
+    body: [
+      "Many men delay discussing urinary or sexual health concerns. Consultations are private and respectful. The doctor will ask about your symptoms, general health, sleep, stress and any medicines you take.",
+      "Recommendations may include diet and routine guidance and, where suitable, Ayurvedic medicines. Some symptoms need urological evaluation, and the doctor will advise this where appropriate.",
+    ],
+    approach: [
+      "Confidential history and review of any PSA or other reports",
+      "General health, sleep and stress assessment",
+      "Individual, supportive recommendations",
+      "Referral to a urologist where needed",
+    ],
+    relatedTherapies: ["abhyanga", "panchakarma"],
+    monitoringNote:
+      "Prostate symptoms should be evaluated by a urologist. Please continue any prescribed treatment and follow-up tests.",
+    seekUrgentCare:
+      "Seek urgent medical care if you cannot pass urine, see blood in your urine, or have severe pain with fever.",
+  },
+  {
+    slug: "hair-womens-health",
+    name: "Hair and Women's Health",
+    icon: "flower",
+    intro: "Consultations for hair loss, PCOS, hormonal balance, menopause and iron deficiency.",
+    conditions: ["Hair Loss", "PCOS", "Hormonal Imbalance", "Menopause Symptoms", "Iron Deficiency"],
+    h1: "Ayurvedic Consultation for Hair & Women's Health",
+    seoTitle: "Ayurvedic Consultation for PCOS, Hair Loss & Menopause | BBETTER Ayurveda Hyderabad",
+    seoDescription:
+      "Consult MD Ayurveda doctors about hair loss, PCOS, hormonal imbalance, menopause symptoms and iron deficiency at BBETTER Ayurveda, Hyderabad.",
+    body: [
+      "Hair fall, irregular cycles, hormonal changes and low energy are often connected with diet, sleep, stress and nutrition. The doctor reviews your history, cycle pattern and any blood reports such as haemoglobin, thyroid or hormone levels.",
+      "Recommendations may include diet and routine guidance, Ayurvedic medicines and, where suitable, therapies such as Nasya or Shirodhara. Ayurvedic care is offered alongside, not instead of, your gynaecologist's advice.",
+    ],
+    approach: [
+      "History, cycle pattern and review of blood reports",
+      "Nutrition, sleep and stress assessment",
+      "Individual recommendations, which may include therapies",
+      "Follow-up and coordination with your gynaecologist where needed",
+    ],
+    relatedTherapies: ["nasya", "shirodhara", "abhyanga"],
+    monitoringNote:
+      "Iron deficiency and hormonal conditions need blood tests and medical follow-up. Please continue prescribed iron, hormone or other medicines unless your treating doctor advises otherwise.",
+    seekUrgentCare:
+      "Seek urgent medical care for very heavy bleeding, fainting, severe breathlessness or bleeding after menopause.",
   },
 ];
 
