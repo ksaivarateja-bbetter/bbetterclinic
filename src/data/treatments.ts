@@ -83,6 +83,8 @@ export const TREATMENTS: TreatmentCategory[] = [
       "Medicines or therapies where appropriate, with follow-up",
     ],
     relatedTherapies: ["virechana", "basti", "panchakarma"],
+    monitoringNote:
+      "Fatty liver needs periodic liver tests and follow-up with your physician or gastroenterologist. Please continue any prescribed medicines.",
     seekUrgentCare:
       "Seek urgent medical care for blood in stools or vomit, severe abdominal pain, unexplained weight loss or persistent vomiting.",
   },
