@@ -117,10 +117,13 @@ function ClinicPage() {
             <div className="overflow-hidden rounded-3xl border shadow-soft">
               <iframe
                 title={`Map showing BBETTER Ayurveda ${b.shortName}`}
-                src={`https://www.google.com/maps?q=${encodeURIComponent(b.mapsEmbedQuery)}&output=embed`}
-                className="h-80 w-full"
+                src={b.mapEmbedSrc}
+                width="100%"
+                className="block h-[300px] w-full border-0 md:h-[400px]"
+                style={{ border: 0 }}
                 loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+                referrerPolicy="strict-origin-when-cross-origin"
               />
             </div>
             <div className="grid grid-cols-2 gap-4">
