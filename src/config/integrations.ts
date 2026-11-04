@@ -18,9 +18,9 @@
  */
 
 export const ANALYTICS = {
-  gtmId: (import.meta.env.VITE_GTM_ID as string | undefined) ?? "",
-  ga4Id: (import.meta.env.VITE_GA4_ID as string | undefined) ?? "",
-  searchConsoleVerification: (import.meta.env.VITE_GSC_VERIFICATION as string | undefined) ?? "",
+  gtmId: (import.meta.env['VITE_GTM_ID'] as string | undefined) ?? "",
+  ga4Id: (import.meta.env['VITE_GA4_ID'] as string | undefined) ?? "",
+  searchConsoleVerification: (import.meta.env['VITE_GSC_VERIFICATION'] as string | undefined) ?? "",
 };
 
 export const LEADS_SHEET_NAME = "BBETTER Ayurveda – Appointment Leads";

@@ -38,7 +38,7 @@ export const Route = createFileRoute("/clinic/$slug")({
   head: ({ loaderData }) => {
     if (!loaderData) return { meta: [{ title: "Clinic not found | BBETTER Ayurveda" }, { name: "robots", content: "noindex" }] };
     const b = loaderData.branch;
-    const c = COPY[b.id];
+    const c = COPY[b.id]!;
     return {
       ...seo({ title: c.title, description: c.description, path: `/clinic/${b.id}` }),
       scripts: [
@@ -56,7 +56,7 @@ export const Route = createFileRoute("/clinic/$slug")({
 
 function ClinicPage() {
   const { branch: b } = Route.useLoaderData();
-  const c = COPY[b.id];
+  const c = COPY[b.id]!;
   const doctors = doctorsForBranch(b.id);
   const other = BRANCHES.find((x) => x.id !== b.id)!;
 

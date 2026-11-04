@@ -54,7 +54,7 @@ describe("dates and times", () => {
   });
   it("only offers slots between 9:00 AM and 7:30 PM", () => {
     const slots = availableSlots("2026-11-03", NOW);
-    expect(slots[0].value).toBe("09:00");
+    expect(slots[0]?.value).toBe("09:00");
     expect(slots.at(-1)?.value).toBe("19:30");
   });
   it("requires name, mobile, branch, doctor, date and time", () => {
