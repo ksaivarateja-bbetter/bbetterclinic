@@ -8,7 +8,7 @@ import { CtaBand } from "@/components/site/Sections";
 function formatDate(iso: string) {
   const [y, m, d] = iso.split("-").map(Number);
   const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  return `${d} ${months[m - 1]} ${y}`;
+  return `${d} ${months[(m ?? 1) - 1]} ${y}`;
 }
 
 export const Route = createFileRoute("/blog/")({
@@ -26,7 +26,8 @@ export const Route = createFileRoute("/blog/")({
 
 
 function BlogIndex() {
-  const [featured, ...rest] = BLOG_POSTS;
+  const featured = BLOG_POSTS[0]!;
+  const rest = BLOG_POSTS.slice(1);
   return (
     <>
       <PageHeader

@@ -12,7 +12,7 @@ export const SITE = {
    * Public website address, e.g. "https://www.bbetterayurveda.com" (no trailing slash).
    * Used for canonical URLs and structured data. Leave empty until the domain is confirmed.
    */
-  url: (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, "") ?? "",
+  url: (import.meta.env['VITE_SITE_URL'] as string | undefined)?.replace(/\/$/, "") ?? "",
   phoneDisplay: "+91 92475 34449",
   phoneE164: "+919247534449",
   telHref: "tel:+919247534449",

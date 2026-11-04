@@ -10,7 +10,7 @@ import { CallLink } from "@/components/site/ContactLinks";
 function formatDate(iso: string) {
   const [y, m, d] = iso.split("-").map(Number);
   const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  return `${d} ${months[m - 1]} ${y}`;
+  return `${d} ${months[(m ?? 1) - 1]} ${y}`;
 }
 
 export const Route = createFileRoute("/blog/$slug")({

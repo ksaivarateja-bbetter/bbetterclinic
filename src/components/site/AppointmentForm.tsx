@@ -12,6 +12,8 @@ import { CallLink, WhatsAppLink } from "./ContactLinks";
 const field =
   "w-full rounded-xl border border-input bg-card px-4 py-3 text-[0.95rem] text-foreground shadow-soft outline-none transition placeholder:text-muted-foreground/70 focus:border-primary focus:ring-2 focus:ring-primary/15 aria-[invalid=true]:border-destructive";
 
+type Errors = Partial<Record<keyof FormState | "form", string>>;
+
 interface FormState {
   patientName: string;
   mobile: string;
@@ -34,14 +36,14 @@ export function AppointmentForm({
   defaultDoctor,
   defaultBranch,
 }: {
-  defaultDoctor?: DoctorId;
-  defaultBranch?: BranchId;
+  defaultDoctor?: DoctorId | undefined;
+  defaultBranch?: BranchId | undefined;
 }) {
   const initialBranch: BranchId | "" = defaultDoctor ? getDoctor(defaultDoctor)!.branchId : defaultBranch ?? "";
   const initialDoctor: DoctorId | "" = defaultDoctor
     ? defaultDoctor
     : initialBranch && doctorsForBranch(initialBranch).length === 1
-      ? doctorsForBranch(initialBranch)[0].id
+      ? doctorsForBranch(initialBranch)[0]!.id
       : "";
 
   const [form, setForm] = useState<FormState>({
@@ -55,7 +57,7 @@ export function AppointmentForm({
     language: "",
     message: "",
   });
-  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [serverError, setServerError] = useState("");
   const [minDate, setMinDate] = useState("");
@@ -80,7 +82,7 @@ export function AppointmentForm({
 
   const set = <K extends keyof FormState>(key: K, value: FormState[K]) => {
     setForm((f) => ({ ...f, [key]: value }));
-    if (errors[key]) setErrors((e) => ({ ...e, [key]: "" }));
+    if (errors[key as keyof Errors]) setErrors((e) => ({ ...e, [key]: "" }));
   };
 
   const onBranch = (value: string) => {
@@ -89,7 +91,7 @@ export function AppointmentForm({
     setForm((f) => ({
       ...f,
       branch: b,
-      doctor: list.length === 1 ? list[0].id : list.some((d) => d.id === f.doctor) ? f.doctor : "",
+      doctor: list.length === 1 ? list[0]!.id : list.some((d) => d.id === f.doctor) ? f.doctor : "",
     }));
     setErrors((e) => ({ ...e, branch: "", doctor: "" }));
     if (b) trackEvent("branch_selected", { branch: b, location: "appointment_form" });
@@ -118,7 +120,7 @@ export function AppointmentForm({
         const k = String(issue.path[0]);
         if (!fe[k]) fe[k] = issue.message;
       }
-      setErrors(fe);
+      setErrors(fe as Errors);
       const first = document.querySelector<HTMLElement>(`[name="${Object.keys(fe)[0]}"]`);
       first?.focus();
       return;
@@ -133,7 +135,7 @@ export function AppointmentForm({
         setStatus("success");
         trackEvent("appointment_request_success", { branch: form.branch, doctor: form.doctor });
       } else {
-        if (res.fieldErrors) setErrors(res.fieldErrors);
+        if (res.fieldErrors) setErrors(res.fieldErrors as Errors);
         setServerError(res.error);
         setStatus("error");
       }
@@ -367,7 +369,7 @@ function Field({
   name: string;
   required?: boolean;
   optional?: boolean;
-  error?: string;
+  error?: string | undefined;
   children: React.ReactNode;
 }) {
   return (

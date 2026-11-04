@@ -4,8 +4,8 @@ import { BRANCHES, DOCTORS, SITE, type BranchId, type DoctorId } from "@/config/
 /** 30-minute slots within clinic hours (last slot starts 30 min before closing). */
 export const TIME_SLOTS: { value: string; label: string }[] = (() => {
   const slots: { value: string; label: string }[] = [];
-  const [oh] = SITE.openTime.split(":").map(Number);
-  const [ch] = SITE.closeTime.split(":").map(Number);
+  const oh = Number(SITE.openTime.slice(0, 2));
+  const ch = Number(SITE.closeTime.slice(0, 2));
   for (let h = oh; h < ch; h++) {
     for (const m of [0, 30]) {
       const value = `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
