@@ -4,12 +4,12 @@ import heroImg from "@/assets/hero-ayurveda.jpg";
 import deskImg from "@/assets/consultation-desk.jpg";
 import { BRANCHES, DOCTORS } from "@/config/site";
 import { THERAPIES } from "@/data/therapies";
-import { TREATMENTS } from "@/data/treatments";
+import { CONCERN_CATEGORIES } from "@/data/health-concerns";
 import { seo } from "@/lib/seo";
 import { organizationLd } from "@/lib/schema";
 import { Button } from "@/components/ui/button";
 import { Section, SectionHeading, MedicalNote } from "@/components/site/Blocks";
-import { ClinicCard, DoctorCard, TherapyCard, TreatmentCard } from "@/components/site/Cards";
+import { ClinicCard, ConcernCategoryCard, DoctorCard, TherapyCard } from "@/components/site/Cards";
 import {
   ApproachSection,
   CtaBand,
@@ -161,9 +161,16 @@ function HomePage() {
           sub="These are areas for consultation and clinical assessment. Suitability and outcomes vary from person to person."
         />
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {TREATMENTS.map((t, i) => (
-            <TreatmentCard key={t.slug} t={t} index={i} />
+          {CONCERN_CATEGORIES.map((c, i) => (
+            <ConcernCategoryCard key={c.id} category={c} index={i} />
           ))}
+        </div>
+        <div className="mt-10 text-center">
+          <Button asChild variant="outline">
+            <Link to="/treatments">
+              View All Health Concerns <ArrowRight />
+            </Link>
+          </Button>
         </div>
       </Section>
 
