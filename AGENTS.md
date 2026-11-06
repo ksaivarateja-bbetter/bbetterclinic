@@ -11,6 +11,7 @@
 
 # Project rules
 
+- Featured patient videos are defined in `src/data/patient-stories.ts` and rendered by a shared section on home and patient experiences; mount the iframe only while its dialog is open. Why: consistent content, deferred loading and playback teardown.
 - Clinic, branch, doctor and contact details live only in `src/config/site.ts`; content (therapies, treatments, blog, FAQ) lives in `src/data/*`. Why: one place to update facts, pages render from data.
 - Detail pages use dynamic routes (`doctors.$slug`, `therapies.$slug`, `treatments.$slug`, `clinic.$slug`, `blog.$slug`) driven by that data. Why: reusable templates, no duplicated pages.
 - Appointment validation is shared in `src/lib/appointment.ts` (client + server); `src/lib/appointment.functions.ts` forwards leads to a Google Apps Script web app using server secrets `APPS_SCRIPT_URL` and `APPS_SCRIPT_SECRET`. Script source: `docs/google-apps-script.gs`. Why: no credentials in the browser; success shown only after the sheet confirms.

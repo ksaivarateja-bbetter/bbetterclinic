@@ -39,6 +39,11 @@ export function Footer() {
               </li>
             ))}
             <li>
+              <Link to="/patient-experiences" className="hover:text-gold">
+                Patient Experiences
+              </Link>
+            </li>
+            <li>
               <Link to="/book-appointment" className="hover:text-gold">
                 Book Appointment
               </Link>
