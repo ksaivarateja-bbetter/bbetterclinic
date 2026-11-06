@@ -10,6 +10,7 @@ import { organizationLd } from "@/lib/schema";
 import { Button } from "@/components/ui/button";
 import { Section, SectionHeading, MedicalNote } from "@/components/site/Blocks";
 import { ClinicCard, ConcernCategoryCard, DoctorCard, TherapyCard } from "@/components/site/Cards";
+import { PatientStoriesSection } from "@/components/site/PatientStories";
 import {
   ApproachSection,
   CtaBand,
@@ -215,6 +216,7 @@ function HomePage() {
       </Section>
 
       <GallerySection />
+      <PatientStoriesSection />
       <TestimonialsSection />
       <FaqSection />
 

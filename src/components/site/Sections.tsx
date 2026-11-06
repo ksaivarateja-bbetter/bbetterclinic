@@ -7,13 +7,13 @@ import {
   Languages,
   MessagesSquare,
   Repeat,
-  Star,
   Stethoscope,
   UserRoundCheck,
   Flower2,
   HeartHandshake,
 } from "lucide-react";
 import { FAQS } from "@/data/faqs";
+import { BRANCHES } from "@/config/site";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { CallLink, WhatsAppLink } from "./ContactLinks";
@@ -110,19 +110,18 @@ export function GallerySection() {
 
 export function TestimonialsSection() {
   return (
-    <Section>
-      <SectionHeading eyebrow="Patient Voices" title="What Our Patients Say" />
-      <div className="mx-auto max-w-2xl rounded-3xl border border-dashed border-gold/50 bg-card p-10 text-center">
-        <div className="flex justify-center gap-1 text-gold" aria-hidden>
-          {[0, 1, 2, 3, 4].map((i) => (
-            <Star key={i} className="size-5" />
-          ))}
-        </div>
-        <p className="mt-5 font-serif text-2xl text-primary-deep">Verified Google reviews coming soon</p>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          We only share genuine feedback from our patients. Our Google reviews will be displayed here once connected.
-          Visited us recently? We'd be grateful to hear about your experience.
-        </p>
+    <Section className="bg-surface">
+      <SectionHeading eyebrow="Google Reviews" title="Reviews from Our Clinics" />
+      <div className="grid gap-8 md:grid-cols-2">
+        {BRANCHES.map((branch) => (
+          <div key={branch.id} className="border-t border-gold/40 pt-6">
+            <h3 className="text-2xl">{branch.shortName} Google Reviews</h3>
+            <p className="mt-3 text-sm text-muted-foreground">Verified Google reviews are not connected yet.</p>
+            <Button asChild variant="link" className="mt-4 tracking-normal">
+              <a href={branch.mapsUrl} target="_blank" rel="noopener noreferrer">View Clinic on Google Maps</a>
+            </Button>
+          </div>
+        ))}
       </div>
     </Section>
   );
