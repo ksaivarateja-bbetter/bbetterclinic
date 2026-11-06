@@ -16,6 +16,7 @@ import { Route as ContactUsRouteImport } from './routes/contact-us'
 import { Route as MedicalDisclaimerRouteImport } from './routes/medical-disclaimer'
 import { Route as OurClinicsRouteImport } from './routes/our-clinics'
 import { Route as OurDoctorsRouteImport } from './routes/our-doctors'
+import { Route as PatientExperiencesRouteImport } from './routes/patient-experiences'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsAndConditionsRouteImport } from './routes/terms-and-conditions'
@@ -61,6 +62,11 @@ const OurClinicsRoute = OurClinicsRouteImport.update({
 const OurDoctorsRoute = OurDoctorsRouteImport.update({
   id: '/our-doctors',
   path: '/our-doctors',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PatientExperiencesRoute = PatientExperiencesRouteImport.update({
+  id: '/patient-experiences',
+  path: '/patient-experiences',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
@@ -127,6 +133,7 @@ export interface FileRoutesByFullPath {
   '/medical-disclaimer': typeof MedicalDisclaimerRoute
   '/our-clinics': typeof OurClinicsRoute
   '/our-doctors': typeof OurDoctorsRoute
+  '/patient-experiences': typeof PatientExperiencesRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms-and-conditions': typeof TermsAndConditionsRoute
@@ -147,6 +154,7 @@ export interface FileRoutesByTo {
   '/medical-disclaimer': typeof MedicalDisclaimerRoute
   '/our-clinics': typeof OurClinicsRoute
   '/our-doctors': typeof OurDoctorsRoute
+  '/patient-experiences': typeof PatientExperiencesRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms-and-conditions': typeof TermsAndConditionsRoute
@@ -168,6 +176,7 @@ export interface FileRoutesById {
   '/medical-disclaimer': typeof MedicalDisclaimerRoute
   '/our-clinics': typeof OurClinicsRoute
   '/our-doctors': typeof OurDoctorsRoute
+  '/patient-experiences': typeof PatientExperiencesRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms-and-conditions': typeof TermsAndConditionsRoute
@@ -190,6 +199,7 @@ export interface FileRouteTypes {
     | '/medical-disclaimer'
     | '/our-clinics'
     | '/our-doctors'
+    | '/patient-experiences'
     | '/privacy-policy'
     | '/sitemap.xml'
     | '/terms-and-conditions'
@@ -210,6 +220,7 @@ export interface FileRouteTypes {
     | '/medical-disclaimer'
     | '/our-clinics'
     | '/our-doctors'
+    | '/patient-experiences'
     | '/privacy-policy'
     | '/sitemap.xml'
     | '/terms-and-conditions'
@@ -230,6 +241,7 @@ export interface FileRouteTypes {
     | '/medical-disclaimer'
     | '/our-clinics'
     | '/our-doctors'
+    | '/patient-experiences'
     | '/privacy-policy'
     | '/sitemap.xml'
     | '/terms-and-conditions'
@@ -251,6 +263,7 @@ export interface RootRouteChildren {
   MedicalDisclaimerRoute: typeof MedicalDisclaimerRoute
   OurClinicsRoute: typeof OurClinicsRoute
   OurDoctorsRoute: typeof OurDoctorsRoute
+  PatientExperiencesRoute: typeof PatientExperiencesRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsAndConditionsRoute: typeof TermsAndConditionsRoute
@@ -313,6 +326,13 @@ declare module '@tanstack/react-router' {
       path: '/our-doctors'
       fullPath: '/our-doctors'
       preLoaderRoute: typeof OurDoctorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/patient-experiences': {
+      id: '/patient-experiences'
+      path: '/patient-experiences'
+      fullPath: '/patient-experiences'
+      preLoaderRoute: typeof PatientExperiencesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy-policy': {
@@ -403,6 +423,7 @@ const rootRouteChildren: RootRouteChildren = {
   MedicalDisclaimerRoute: MedicalDisclaimerRoute,
   OurClinicsRoute: OurClinicsRoute,
   OurDoctorsRoute: OurDoctorsRoute,
+  PatientExperiencesRoute: PatientExperiencesRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsAndConditionsRoute: TermsAndConditionsRoute,
