@@ -2,6 +2,10 @@
  * Single source of truth for clinic details. Edit here to update the whole site.
  */
 
+import drMadhuriPhoto from "@/assets/dr-madhuri.png.asset.json";
+import drDeepaPhoto from "@/assets/dr-deepa.png.asset.json";
+import drGayatriPhoto from "@/assets/dr-gayatri.png.asset.json";
+
 export const SITE = {
   name: "BBETTER Ayurveda",
   category: "Ayurvedic Healthcare Clinic",
@@ -104,6 +108,7 @@ export const DOCTORS: Doctor[] = [
     experienceYears: 9,
     experienceLabel: "9+ Years",
     branchId: "kukatpally",
+    photo: drMadhuriPhoto.url,
   },
   {
     id: "dr-deepa",
@@ -113,6 +118,7 @@ export const DOCTORS: Doctor[] = [
     experienceYears: 9,
     experienceLabel: "9+ Years",
     branchId: "kukatpally",
+    photo: drDeepaPhoto.url,
   },
   {
     id: "dr-gayatri",
@@ -122,6 +128,7 @@ export const DOCTORS: Doctor[] = [
     experienceYears: 13,
     experienceLabel: "13+ Years",
     branchId: "nallagandla",
+    photo: drGayatriPhoto.url,
   },
 ];
 
