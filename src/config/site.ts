@@ -95,7 +95,7 @@ export interface Doctor {
   experienceYears: number;
   experienceLabel: string;
   branchId: BranchId;
-  /** Real clinic-supplied photo URL. Leave undefined until the clinic provides it. */
+  /** Clinic-supplied photo URL (CDN asset pointer). */
   photo?: string;
 }
 
