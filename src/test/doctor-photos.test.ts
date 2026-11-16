@@ -11,7 +11,7 @@ describe("Original doctor photographs", () => {
   ])("serves the unmodified original for %s from the public directory", (id, hash) => {
     const path = `/images/doctors/${id}.png`;
     expect(getDoctor(id)?.photo).toBe(path);
-    const bytes = readFileSync(new URL(`../../public${path}`, import.meta.url));
+    const bytes = readFileSync(`${process.cwd()}/public${path}`);
     expect(createHash("sha256").update(bytes).digest("hex")).toBe(hash);
     expect(bytes.readUInt32BE(16)).toBe(1086);
     expect(bytes.readUInt32BE(20)).toBe(1448);
