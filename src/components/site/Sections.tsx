@@ -17,7 +17,7 @@ import { BRANCHES } from "@/config/site";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { CallLink, WhatsAppLink } from "./ContactLinks";
-import { PhotoPlaceholder, Section, SectionHeading } from "./Blocks";
+import { Section, SectionHeading } from "./Blocks";
 
 const WHY = [
   { icon: Stethoscope, title: "Experienced Ayurvedic Doctors", text: "Our doctors bring 9+ and 13+ years of individual clinical experience." },
@@ -79,12 +79,12 @@ export function ApproachSection() {
 }
 
 const GALLERY = [
-  "Clinic reception",
-  "Consultation room",
-  "Therapy room",
-  "Panchakarma facility",
-  "Therapy in progress",
-  "Clinic exterior",
+  { src: "/images/clinic/clinic-reception.jpg", alt: "Reception area at BBETTER Ayurveda" },
+  { src: "/images/clinic/consultation-room.jpg", alt: "Doctor consulting a patient at BBETTER Ayurveda" },
+  { src: "/images/clinic/therapy-room.jpg", alt: "Ayurvedic therapy room with traditional wooden therapy table" },
+  { src: "/images/clinic/panchakarma-facility.jpg", alt: "Panchakarma facility with Shirodhara stand at BBETTER Ayurveda" },
+  { src: "/images/clinic/clinic-interior.jpg", alt: "Waiting area inside BBETTER Ayurveda clinic" },
+  { src: "/images/clinic/kukatpally-clinic.png", alt: "BBETTER Ayurveda Kukatpally clinic entrance" },
 ];
 
 export function GallerySection() {
@@ -93,14 +93,18 @@ export function GallerySection() {
       <SectionHeading
         eyebrow="Inside Our Clinics"
         title="Clinic Gallery"
-        sub="Real photographs of our Kukatpally and Nallagandla clinics will appear here."
+        sub="Photographs from our Kukatpally and Nallagandla clinics."
       />
       <div className="grid auto-rows-[180px] grid-cols-2 gap-4 md:auto-rows-[220px] md:grid-cols-4">
-        {GALLERY.map((label, i) => (
-          <PhotoPlaceholder
-            key={label}
-            label={label}
-            className={i === 0 ? "col-span-2 row-span-2" : i === 3 ? "md:col-span-2" : ""}
+        {GALLERY.map((photo, i) => (
+          <img
+            key={photo.src}
+            src={photo.src}
+            alt={photo.alt}
+            width={1920}
+            height={1440}
+            loading="lazy"
+            className={`h-full w-full rounded-2xl object-cover shadow-soft ${i === 0 ? "col-span-2 row-span-2" : i === 3 ? "md:col-span-2" : ""}`}
           />
         ))}
       </div>

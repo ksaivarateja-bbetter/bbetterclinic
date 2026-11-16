@@ -24,7 +24,7 @@ import type { ConcernIcon, TreatmentCategory } from "@/data/treatments";
 import { concernsForCategory, type ConcernCategory, type HealthConcern } from "@/data/health-concerns";
 import { Button } from "@/components/ui/button";
 import { CallLink, DirectionsLink } from "./ContactLinks";
-import { PhotoPlaceholder } from "./Blocks";
+
 import { trackEvent } from "@/lib/analytics";
 
 export function DoctorPortrait({ doctor, className = "" }: { doctor: Doctor; className?: string }) {
@@ -255,7 +255,14 @@ export function HealthConcernCard({ concern, icon }: { concern: HealthConcern; i
 export function ClinicCard({ branch }: { branch: Branch }) {
   return (
     <article className="flex flex-col overflow-hidden rounded-3xl bg-card shadow-card">
-      <PhotoPlaceholder label={`${branch.shortName} clinic`} className="aspect-[16/9] rounded-none border-0 border-b" />
+      <img
+        src={branch.photo}
+        alt={branch.photoAlt}
+        width={1920}
+        height={1440}
+        loading="lazy"
+        className="aspect-[16/9] w-full border-b object-cover"
+      />
       <div className="flex flex-1 flex-col p-7 md:p-9">
         <p className="eyebrow mb-3">Hyderabad</p>
         <h3 className="text-3xl md:text-4xl">

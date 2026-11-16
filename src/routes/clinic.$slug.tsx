@@ -5,7 +5,7 @@ import { THERAPIES } from "@/data/therapies";
 import { breadcrumbLd, jsonLd, seo } from "@/lib/seo";
 import { clinicLd } from "@/lib/schema";
 import { Button } from "@/components/ui/button";
-import { MedicalNote, PageHeader, PhotoPlaceholder, Section, SectionHeading } from "@/components/site/Blocks";
+import { MedicalNote, PageHeader, Section, SectionHeading } from "@/components/site/Blocks";
 import { DoctorCard } from "@/components/site/Cards";
 import { CallLink, DirectionsLink, WhatsAppLink } from "@/components/site/ContactLinks";
 import { CtaBand, FaqSection } from "@/components/site/Sections";
@@ -127,8 +127,22 @@ function ClinicPage() {
               />
             </div>
             <div className="grid grid-cols-2 gap-4">
-              <PhotoPlaceholder label="Reception" className="aspect-[4/3]" />
-              <PhotoPlaceholder label="Therapy room" className="aspect-[4/3]" />
+              <img
+                src="/images/clinic/clinic-reception.jpg"
+                alt={`Reception area at BBETTER Ayurveda ${b.shortName}`}
+                width={1920}
+                height={1440}
+                loading="lazy"
+                className="aspect-[4/3] w-full rounded-2xl object-cover shadow-soft"
+              />
+              <img
+                src="/images/clinic/therapy-room.jpg"
+                alt={`Therapy room at BBETTER Ayurveda ${b.shortName}`}
+                width={1920}
+                height={1440}
+                loading="lazy"
+                className="aspect-[4/3] w-full rounded-2xl object-cover shadow-soft"
+              />
             </div>
           </div>
         </div>

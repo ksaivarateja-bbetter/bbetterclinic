@@ -43,6 +43,9 @@ export interface Branch {
   mapsEmbedQuery: string;
   /** Exact Google Maps embed URL for this branch's listing. */
   mapEmbedSrc: string;
+  /** Original clinic-supplied exterior photograph served from the public directory. */
+  photo: string;
+  photoAlt: string;
   doctorIds: DoctorId[];
 }
 
@@ -65,6 +68,8 @@ export const BRANCHES: Branch[] = [
     mapsEmbedQuery: "MIG 531-II Road Number 1 Kukatpally Housing Board Colony Hyderabad 500072",
     mapEmbedSrc:
       "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3805.445472153766!2d78.39675847660685!3d17.486235799946897!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb910017e33677%3A0x125be56d8d8f58fb!2sBBETTER%20Ayurveda%20Clinic!5e0!3m2!1sen!2sin!4v1793770458372!5m2!1sen!2sin",
+    photo: "/images/clinic/kukatpally-clinic.png",
+    photoAlt: "BBETTER Ayurveda Kukatpally clinic entrance and signboard",
     doctorIds: ["dr-madhuri", "dr-deepa"],
   },
   {
@@ -79,6 +84,8 @@ export const BRANCHES: Branch[] = [
     mapsEmbedQuery: "2nd Floor Plot No 4C Huda Layout Nallagandla Hyderabad",
     mapEmbedSrc:
       "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3805.8365179703037!2d78.3044653766069!3d17.467537100488883!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb939c108ff637%3A0x409e5bcaf2b6a29a!2sBBETTER%20AYURVEDA%20CLINIC%20%7C%20NALLAGANDLA!5e0!3m2!1sen!2sin!4v1793770492944!5m2!1sen!2sin",
+    photo: "/images/clinic/nallagandla-clinic.png",
+    photoAlt: "BBETTER Ayurveda Nallagandla clinic signboard on the building",
     doctorIds: ["dr-gayatri"],
   },
 ];
