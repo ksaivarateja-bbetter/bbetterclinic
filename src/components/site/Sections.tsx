@@ -122,7 +122,7 @@ export function TestimonialsSection() {
             <h3 className="text-2xl">{branch.shortName} Google Reviews</h3>
             <p className="mt-3 text-sm text-muted-foreground">Verified Google reviews are not connected yet.</p>
             <Button asChild variant="link" className="mt-4 tracking-normal">
-              <a href={branch.mapsUrl} target="_blank" rel="noopener noreferrer">View Clinic on Google Maps</a>
+              <a href={branch.googleReviewsMapsUrl} target="_blank" rel="noopener noreferrer">View Clinic on Google Maps</a>
             </Button>
           </div>
         ))}
