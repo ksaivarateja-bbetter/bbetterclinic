@@ -12,6 +12,7 @@
 # Project rules
 
 - Featured patient videos are defined in `src/data/patient-stories.ts` and rendered by a shared section on home and patient experiences; mount the iframe only while its dialog is open. Why: consistent content, deferred loading and playback teardown.
+- Patient-story thumbnails are intentionally source-controlled originals in `public/images/patient-stories/` and use shared root-relative paths. Why: external deployments can serve the same previews without Lovable's asset proxy.
 - Clinic, branch, doctor and contact details live only in `src/config/site.ts`; content (therapies, treatments, blog, FAQ) lives in `src/data/*`. Why: one place to update facts, pages render from data.
 - Original doctor and clinic photographs are served from `public/images/doctors/` and `public/images/clinic/`, with shared root-relative paths in the clinic configuration. Why: cards and profiles use identical photos on Lovable and external deployments without a Lovable asset proxy.
 - Detail pages use dynamic routes (`doctors.$slug`, `therapies.$slug`, `treatments.$slug`, `clinic.$slug`, `blog.$slug`) driven by that data. Why: reusable templates, no duplicated pages.
