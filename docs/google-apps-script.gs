@@ -29,10 +29,7 @@ const HEADERS = [
   "Additional Message",
   "Lead Status",
 ];
-const BRANCH_DOCTORS = {
-  Kukatpally: ["Dr. Madhuri", "Dr. Deepa"],
-  Nallagandla: ["Dr. Gayatri"],
-};
+const BRANCHES = ["Kukatpally", "Nallagandla"];
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
@@ -58,7 +55,7 @@ function doPost(e) {
       clean_(data.patientName),
       "'" + data.mobile, // keep the leading + as text
       data.branch,
-      data.doctor,
+      "", // Doctor column retained; appointments no longer select a doctor.
       data.date,
       data.time,
       clean_(data.concern),
@@ -84,8 +81,7 @@ function validate_(d) {
   if (!d.submissionId || !d.leadId || !d.submittedAt) return "missing ids";
   if (!d.patientName || String(d.patientName).length > 100) return "invalid name";
   if (!/^\+91[6-9]\d{9}$/.test(d.mobile || "")) return "invalid mobile";
-  if (!BRANCH_DOCTORS[d.branch]) return "invalid branch";
-  if (BRANCH_DOCTORS[d.branch].indexOf(d.doctor) === -1) return "doctor not at branch";
+  if (BRANCHES.indexOf(d.branch) === -1) return "invalid branch";
   if (!/^\d{4}-\d{2}-\d{2}$/.test(d.date || "")) return "invalid date";
   if (!d.time) return "invalid time";
   return null;

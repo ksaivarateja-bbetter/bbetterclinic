@@ -1,8 +1,14 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { CheckCircle2, Loader2, AlertCircle } from "lucide-react";
-import { BRANCHES, doctorsForBranch, getDoctor, SITE, type BranchId, type DoctorId } from "@/config/site";
-import { availableSlots, buildAppointmentSchema, LANGUAGES, nowInIST, SUCCESS_MESSAGE } from "@/lib/appointment";
+import { BRANCHES, getDoctor, SITE, type BranchId, type DoctorId } from "@/config/site";
+import {
+  availableSlots,
+  buildAppointmentSchema,
+  LANGUAGES,
+  nowInIST,
+  SUCCESS_MESSAGE,
+} from "@/lib/appointment";
 import { submitAppointment } from "@/lib/appointment.functions";
 import { trackEvent } from "@/lib/analytics";
 import { Button } from "@/components/ui/button";
@@ -18,7 +24,6 @@ interface FormState {
   patientName: string;
   mobile: string;
   branch: BranchId | "";
-  doctor: DoctorId | "";
   date: string;
   time: string;
   concern: string;
@@ -39,18 +44,13 @@ export function AppointmentForm({
   defaultDoctor?: DoctorId | undefined;
   defaultBranch?: BranchId | undefined;
 }) {
-  const initialBranch: BranchId | "" = defaultDoctor ? getDoctor(defaultDoctor)!.branchId : defaultBranch ?? "";
-  const initialDoctor: DoctorId | "" = defaultDoctor
-    ? defaultDoctor
-    : initialBranch && doctorsForBranch(initialBranch).length === 1
-      ? doctorsForBranch(initialBranch)[0]!.id
-      : "";
+  const initialBranch: BranchId | "" =
+    (defaultDoctor ? getDoctor(defaultDoctor)?.branchId : undefined) ?? defaultBranch ?? "";
 
   const [form, setForm] = useState<FormState>({
     patientName: "",
     mobile: "",
     branch: initialBranch,
-    doctor: initialDoctor,
     date: "",
     time: "",
     concern: "",
@@ -67,7 +67,7 @@ export function AppointmentForm({
 
   // Sync when arriving from a doctor/branch link.
   useEffect(() => {
-    setForm((f) => ({ ...f, branch: initialBranch, doctor: initialDoctor }));
+    setForm((f) => ({ ...f, branch: initialBranch }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [defaultDoctor, defaultBranch]);
 
@@ -77,7 +77,6 @@ export function AppointmentForm({
     trackEvent("appointment_form_view");
   }, []);
 
-  const doctors = form.branch ? doctorsForBranch(form.branch) : [];
   const slots = useMemo(() => (form.date ? availableSlots(form.date) : []), [form.date]);
 
   const set = <K extends keyof FormState>(key: K, value: FormState[K]) => {
@@ -87,23 +86,16 @@ export function AppointmentForm({
 
   const onBranch = (value: string) => {
     const b = value as BranchId | "";
-    const list = b ? doctorsForBranch(b) : [];
-    setForm((f) => ({
-      ...f,
-      branch: b,
-      doctor: list.length === 1 ? list[0]!.id : list.some((d) => d.id === f.doctor) ? f.doctor : "",
-    }));
-    setErrors((e) => ({ ...e, branch: "", doctor: "" }));
+    set("branch", b);
     if (b) trackEvent("branch_selected", { branch: b, location: "appointment_form" });
   };
 
-  const onDoctor = (value: string) => {
-    set("doctor", value as DoctorId | "");
-    if (value) trackEvent("doctor_selected", { doctor: value, branch: form.branch, location: "appointment_form" });
-  };
-
   const onDate = (value: string) => {
-    setForm((f) => ({ ...f, date: value, time: availableSlots(value).some((s) => s.value === f.time) ? f.time : "" }));
+    setForm((f) => ({
+      ...f,
+      date: value,
+      time: availableSlots(value).some((s) => s.value === f.time) ? f.time : "",
+    }));
     if (errors.date) setErrors((e) => ({ ...e, date: "" }));
   };
 
@@ -128,19 +120,21 @@ export function AppointmentForm({
 
     inFlight.current = true;
     setStatus("submitting");
-    trackEvent("appointment_form_submit", { branch: form.branch, doctor: form.doctor });
+    trackEvent("appointment_form_submit", { branch: form.branch });
     try {
       const res = await submit({ data: payload });
       if (res.ok) {
         setStatus("success");
-        trackEvent("appointment_request_success", { branch: form.branch, doctor: form.doctor });
+        trackEvent("appointment_request_success", { branch: form.branch });
       } else {
         if (res.fieldErrors) setErrors(res.fieldErrors as Errors);
         setServerError(res.error);
         setStatus("error");
       }
     } catch {
-      setServerError("Something went wrong while sending your request. Please try again, or call / WhatsApp us.");
+      setServerError(
+        "Something went wrong while sending your request. Please try again, or call / WhatsApp us.",
+      );
       setStatus("error");
     } finally {
       inFlight.current = false;
@@ -152,14 +146,24 @@ export function AppointmentForm({
       <div role="status" className="rounded-3xl bg-card p-8 text-center shadow-card md:p-12">
         <CheckCircle2 className="mx-auto size-14 text-success" aria-hidden />
         <h2 className="mt-5 text-3xl">Request received</h2>
-        <p className="mx-auto mt-3 max-w-md leading-relaxed text-muted-foreground">{SUCCESS_MESSAGE}</p>
+        <p className="mx-auto mt-3 max-w-md leading-relaxed text-muted-foreground">
+          {SUCCESS_MESSAGE}
+        </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <CallLink location="form_success" />
           <Button
             variant="ghost"
             onClick={() => {
               submissionId.current = newSubmissionId();
-              setForm((f) => ({ ...f, patientName: "", mobile: "", date: "", time: "", concern: "", message: "" }));
+              setForm((f) => ({
+                ...f,
+                patientName: "",
+                mobile: "",
+                date: "",
+                time: "",
+                concern: "",
+                message: "",
+              }));
               setStatus("idle");
             }}
           >
@@ -173,7 +177,12 @@ export function AppointmentForm({
   const submitting = status === "submitting";
 
   return (
-    <form onSubmit={onSubmit} noValidate className="rounded-3xl bg-card p-6 shadow-card md:p-10" aria-busy={submitting}>
+    <form
+      onSubmit={onSubmit}
+      noValidate
+      className="rounded-3xl bg-card p-6 shadow-card md:p-10"
+      aria-busy={submitting}
+    >
       <fieldset disabled={submitting} className="grid gap-5 md:grid-cols-2">
         <legend className="sr-only">Appointment request</legend>
 
@@ -194,7 +203,9 @@ export function AppointmentForm({
 
         <Field label="Mobile Number" name="mobile" required error={errors.mobile}>
           <div className="relative">
-            <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">+91</span>
+            <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">
+              +91
+            </span>
             <input
               id="mobile"
               name="mobile"
@@ -211,44 +222,26 @@ export function AppointmentForm({
           </div>
         </Field>
 
-        <Field label="Select Branch" name="branch" required error={errors.branch}>
-          <select
-            id="branch"
-            name="branch"
-            className={field}
-            value={form.branch}
-            onChange={(e) => onBranch(e.target.value)}
-            aria-invalid={!!errors.branch}
-            aria-describedby={errors.branch ? "branch-error" : undefined}
-          >
-            <option value="">Choose a branch</option>
-            {BRANCHES.map((b) => (
-              <option key={b.id} value={b.id}>
-                {b.shortName}
-              </option>
-            ))}
-          </select>
-        </Field>
-
-        <Field label="Select Doctor" name="doctor" required error={errors.doctor}>
-          <select
-            id="doctor"
-            name="doctor"
-            className={field}
-            value={form.doctor}
-            onChange={(e) => onDoctor(e.target.value)}
-            disabled={!form.branch}
-            aria-invalid={!!errors.doctor}
-            aria-describedby={errors.doctor ? "doctor-error" : undefined}
-          >
-            <option value="">{form.branch ? "Choose a doctor" : "Select a branch first"}</option>
-            {doctors.map((d) => (
-              <option key={d.id} value={d.id}>
-                {d.name} — {d.qualification}, {d.experienceLabel}
-              </option>
-            ))}
-          </select>
-        </Field>
+        <div className="md:col-span-2">
+          <Field label="Select Branch" name="branch" required error={errors.branch}>
+            <select
+              id="branch"
+              name="branch"
+              className={field}
+              value={form.branch}
+              onChange={(e) => onBranch(e.target.value)}
+              aria-invalid={!!errors.branch}
+              aria-describedby={errors.branch ? "branch-error" : undefined}
+            >
+              <option value="">Choose a branch</option>
+              {BRANCHES.map((b) => (
+                <option key={b.id} value={b.id}>
+                  {b.shortName}
+                </option>
+              ))}
+            </select>
+          </Field>
+        </div>
 
         <Field label="Preferred Appointment Date" name="date" required error={errors.date}>
           <input
@@ -276,7 +269,11 @@ export function AppointmentForm({
             aria-describedby={errors.time ? "time-error" : undefined}
           >
             <option value="">
-              {!form.date ? "Select a date first" : slots.length ? "Choose a time" : "No slots left today — pick another date"}
+              {!form.date
+                ? "Select a date first"
+                : slots.length
+                  ? "Choose a time"
+                  : "No slots left today — pick another date"}
             </option>
             {slots.map((s) => (
               <option key={s.value} value={s.value}>
@@ -299,7 +296,13 @@ export function AppointmentForm({
         </Field>
 
         <Field label="Preferred Language" name="language" optional error={errors.language}>
-          <select id="language" name="language" className={field} value={form.language} onChange={(e) => set("language", e.target.value)}>
+          <select
+            id="language"
+            name="language"
+            className={field}
+            value={form.language}
+            onChange={(e) => set("language", e.target.value)}
+          >
             <option value="">No preference</option>
             {LANGUAGES.map((l) => (
               <option key={l} value={l}>
@@ -326,7 +329,10 @@ export function AppointmentForm({
       </fieldset>
 
       {serverError && (
-        <div role="alert" className="mt-6 flex gap-3 rounded-2xl border border-destructive/30 bg-destructive/5 p-4 text-sm text-foreground">
+        <div
+          role="alert"
+          className="mt-6 flex gap-3 rounded-2xl border border-destructive/30 bg-destructive/5 p-4 text-sm text-foreground"
+        >
           <AlertCircle className="mt-0.5 size-5 shrink-0 text-destructive" aria-hidden />
           <div>
             <p>{serverError}</p>
@@ -340,8 +346,8 @@ export function AppointmentForm({
 
       <div className="mt-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <p className="text-xs leading-relaxed text-muted-foreground md:max-w-sm">
-          This is an appointment request, not a confirmed booking. Our team will call you on the number provided to
-          confirm. Clinic hours: {SITE.timings}.
+          This is an appointment request, not a confirmed booking. Our team will call you on the
+          number provided to confirm. Clinic hours: {SITE.timings}.
         </p>
         <Button type="submit" size="lg" disabled={submitting} className="md:min-w-56">
           {submitting ? (
@@ -374,7 +380,10 @@ function Field({
 }) {
   return (
     <div className="space-y-2">
-      <label htmlFor={name} className="flex items-baseline gap-1.5 text-sm font-semibold text-primary-deep">
+      <label
+        htmlFor={name}
+        className="flex items-baseline gap-1.5 text-sm font-semibold text-primary-deep"
+      >
         {label}
         {required && (
           <span className="text-destructive" aria-hidden>

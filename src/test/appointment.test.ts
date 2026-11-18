@@ -10,7 +10,6 @@ const base = {
   patientName: "Ravi Kumar",
   mobile: "9876543210",
   branch: "kukatpally",
-  doctor: "dr-madhuri",
   date: "2026-11-03",
   time: "10:00",
 };
@@ -26,8 +25,12 @@ describe("branch → doctor mapping", () => {
   it("Nallagandla offers Dr. Gayatri", () => {
     expect(doctorsForBranch("nallagandla").map((d) => d.id)).toEqual(["dr-gayatri"]);
   });
-  it("rejects a doctor at the wrong branch", () => {
-    expect(errorsFor({ ...base, branch: "nallagandla", doctor: "dr-madhuri" })).toContain("doctor");
+  it.each(["kukatpally", "nallagandla"])("accepts %s requests without a doctor", (branch) => {
+    expect(schema.safeParse({ ...base, branch }).success).toBe(true);
+  });
+  it("discards legacy doctor selections from appointment data", () => {
+    const result = schema.parse({ ...base, doctor: "dr-gayatri" });
+    expect(result).not.toHaveProperty("doctor");
   });
 });
 
@@ -57,8 +60,8 @@ describe("dates and times", () => {
     expect(slots[0]?.value).toBe("09:00");
     expect(slots.at(-1)?.value).toBe("19:30");
   });
-  it("requires name, mobile, branch, doctor, date and time", () => {
+  it("requires name, mobile, branch, date and time", () => {
     const errs = errorsFor({ submissionId: "test-submission-123" });
-    for (const f of ["patientName", "mobile", "branch", "doctor", "date", "time"]) expect(errs).toContain(f);
+    for (const f of ["patientName", "mobile", "branch", "date", "time"]) expect(errs).toContain(f);
   });
 });

@@ -17,5 +17,6 @@
 - Original doctor and clinic photographs are served from `public/images/doctors/` and `public/images/clinic/`, with shared root-relative paths in the clinic configuration. Why: cards and profiles use identical photos on Lovable and external deployments without a Lovable asset proxy.
 - Detail pages use dynamic routes (`doctors.$slug`, `therapies.$slug`, `treatments.$slug`, `clinic.$slug`, `blog.$slug`) driven by that data. Why: reusable templates, no duplicated pages.
 - Appointment validation is shared in `src/lib/appointment.ts` (client + server); `src/lib/appointment.functions.ts` forwards leads to a Google Apps Script web app using server secrets `APPS_SCRIPT_URL` and `APPS_SCRIPT_SECRET`. Script source: `docs/google-apps-script.gs`. Why: no credentials in the browser; success shown only after the sheet confirms.
+- Appointment doctor query parameters only preselect the branch; submission strips doctor input and Apps Script writes a blank Doctor cell. Why: preserve existing booking links and sheet structure without requiring doctor selection.
 - Analytics go through `trackEvent` in `src/lib/analytics.ts`, which only forwards branch/doctor/location ids. Why: never send patient data to analytics.
 - Page metadata uses the `seo()` helper in `src/lib/seo.ts`; canonical URLs need `VITE_SITE_URL`. Why: unique per-page tags from one place.

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { BRANCHES, DOCTORS, SITE, type BranchId, type DoctorId } from "@/config/site";
+import { BRANCHES, SITE, type BranchId } from "@/config/site";
 
 /** 30-minute slots within clinic hours (last slot starts 30 min before closing). */
 export const TIME_SLOTS: { value: string; label: string }[] = (() => {
@@ -42,12 +42,7 @@ export function normalizeIndianMobile(input: string): string | null {
 
 export const LANGUAGES = SITE.languages;
 
-export function doctorBelongsToBranch(doctorId: string, branchId: string) {
-  return DOCTORS.some((d) => d.id === doctorId && d.branchId === branchId);
-}
-
 const branchIds = BRANCHES.map((b) => b.id) as [BranchId, ...BranchId[]];
-const doctorIds = DOCTORS.map((d) => d.id) as [DoctorId, ...DoctorId[]];
 
 export function buildAppointmentSchema(now: () => Date = () => new Date()) {
   return z
@@ -65,7 +60,6 @@ export function buildAppointmentSchema(now: () => Date = () => new Date()) {
         .min(1, "Please enter a mobile number")
         .refine((v) => normalizeIndianMobile(v) !== null, "Enter a valid 10-digit Indian mobile number"),
       branch: z.enum(branchIds, { errorMap: () => ({ message: "Please select a branch" }) }),
-      doctor: z.enum(doctorIds, { errorMap: () => ({ message: "Please select a doctor" }) }),
       date: z
         .string()
         .regex(/^\d{4}-\d{2}-\d{2}$/, "Please choose a preferred date"),
@@ -77,13 +71,6 @@ export function buildAppointmentSchema(now: () => Date = () => new Date()) {
       message: z.string().trim().max(1000, "Please keep this under 1000 characters").optional().default(""),
     })
     .superRefine((v, ctx) => {
-      if (!doctorBelongsToBranch(v.doctor, v.branch)) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          path: ["doctor"],
-          message: "This doctor is not available at the selected branch",
-        });
-      }
       const ist = nowInIST(now());
       if (v.date < ist.date) {
         ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["date"], message: "Please choose today or a future date" });

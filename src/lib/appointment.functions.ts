@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { buildAppointmentSchema, normalizeIndianMobile, TIME_SLOTS } from "@/lib/appointment";
-import { getBranch, getDoctor } from "@/config/site";
+import { getBranch } from "@/config/site";
 
 export type SubmitAppointmentResult =
   | { ok: true; leadId: string }
@@ -57,7 +57,7 @@ export const submitAppointment = createServerFn({ method: "POST" })
       patientName: v.patientName,
       mobile: normalizeIndianMobile(v.mobile),
       branch: getBranch(v.branch)?.shortName ?? v.branch,
-      doctor: getDoctor(v.doctor)?.name ?? v.doctor,
+      doctor: "", // Preserve the existing Sheet column without selecting a doctor.
       date: v.date,
       time: TIME_SLOTS.find((s) => s.value === v.time)?.label ?? v.time,
       concern: v.concern ?? "",

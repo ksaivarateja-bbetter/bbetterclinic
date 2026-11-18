@@ -1,3 +1,8 @@
+# Appointment form without doctor selection
+- [x] Remove doctor input and validation; forward a blank Doctor value without changing sheet columns or messages.
+- [x] Verify validation, Apps Script row writing, and preview layouts/submission; 17 focused tests pass and preview submission reaches Google.
+- [ ] Verify a real sheet lead and Vercel submission; Google currently rejects the request with "doctor not at branch" until the updated Apps Script is deployed; Vercel deployment access/URL unavailable.
+
 # Doctor photograph deployment
 - [x] Copy original PNGs into public/images/doctors and update shared paths.
 - [x] Verify unchanged image bytes, HTTP 200 at all three new paths, doctor cards and profile pages; public PNGs are tracked for deployment and the automated build reports OK.
