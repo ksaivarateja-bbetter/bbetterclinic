@@ -1,7 +1,7 @@
 # Appointment form without doctor selection
 - [x] Remove doctor input and validation; forward a blank Doctor value without changing sheet columns or messages.
 - [x] Verify validation, Apps Script row writing, and preview layouts/submission; 17 focused tests pass and preview submission reaches Google.
-- [ ] Verify a real sheet lead and Vercel submission; Google currently rejects the request with "doctor not at branch" until the updated Apps Script is deployed; Vercel deployment access/URL unavailable.
+- [ ] Fix the reported live failure and verify a real sheet lead/Vercel submission: reproduced again on Nov 18; Google returns HTTP 200 with "doctor not at branch". Repository code and all 17 tests already accept doctor-free requests. Blocked by access to update the existing Google Apps Script deployment and unavailable Vercel URL/deployment access.
 
 # Doctor photograph deployment
 - [x] Copy original PNGs into public/images/doctors and update shared paths.

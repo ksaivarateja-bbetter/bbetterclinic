@@ -11,6 +11,16 @@
  *      Who has access: Anyone
  *    Copy the Web app URL (ends with /exec) → website's APPS_SCRIPT_URL.
  * 5. After any code change: Deploy → Manage deployments → Edit → New version.
+ *
+ * UPDATING AN EXISTING CONNECTED SHEET (doctor field removal)
+ * - Update the code in the Google Sheet's existing Apps Script project.
+ * - Keep the current SHARED_SECRET value; do not deploy the placeholder below.
+ * - Edit the EXISTING web-app deployment, select New version, and deploy.
+ *   Saving the editor or updating this repository does not update /exec.
+ * - Keep APPS_SCRIPT_URL and APPS_SCRIPT_SECRET unchanged on Lovable and Vercel.
+ * - Redeploy the website from the latest commit after updating Apps Script.
+ * - Submit a doctor-free test and verify column F (Doctor) is blank.
+ *   A response containing "doctor not at branch" means /exec still runs old code.
  */
 
 const SHARED_SECRET = "REPLACE_WITH_THE_SAME_SECRET_AS_THE_WEBSITE";
