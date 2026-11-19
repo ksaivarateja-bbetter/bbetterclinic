@@ -1,6 +1,15 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { AlertTriangle, CheckCircle2, ShieldCheck } from "lucide-react";
-import { getTherapy, THERAPIES, THERAPY_SUPERVISION_NOTE } from "@/data/therapies";
+import { AlertTriangle, CheckCircle2, Clock, MapPin, Phone, ShieldCheck } from "lucide-react";
+import {
+  BRANCH_AVAILABILITY_NOTE,
+  getTherapy,
+  THERAPIES,
+  THERAPY_DISCLAIMER,
+  THERAPY_SUPERVISION_NOTE,
+  WHY_CHOOSE_INTRO,
+  WHY_CHOOSE_POINTS,
+} from "@/data/therapies";
+import { BRANCHES, SITE } from "@/config/site";
 import { getTreatment } from "@/data/treatments";
 import { breadcrumbLd, jsonLd, seo } from "@/lib/seo";
 import { Button } from "@/components/ui/button";
@@ -28,6 +37,15 @@ export const Route = createFileRoute("/therapies/$slug")({
           description: t.short,
           relevantSpecialty: "Ayurveda",
         }),
+        jsonLd({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: t.faqs.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        }),
         breadcrumbLd([
           { name: "Home", path: "/" },
           { name: "Therapies", path: "/therapies" },
@@ -41,7 +59,10 @@ export const Route = createFileRoute("/therapies/$slug")({
 
 function TherapyPage() {
   const { therapy: t } = Route.useLoaderData();
-  const others = THERAPIES.filter((x) => x.slug !== t.slug).slice(0, 4);
+  const others = t.relatedTherapies
+    .map((slug) => THERAPIES.find((x) => x.slug === slug))
+    .filter((x): x is (typeof THERAPIES)[number] => Boolean(x))
+    .slice(0, 4);
 
   return (
     <>
@@ -80,38 +101,75 @@ function TherapyPage() {
       <Section>
         <div className="grid gap-14 lg:grid-cols-[1.4fr_1fr]">
           <article className="prose-clinic max-w-none">
-            <h2>About {t.name}</h2>
-            {t.overview.map((p) => (
+            <h2>{t.introHeading}</h2>
+            {t.intro.map((p) => (
               <p key={p}>{p}</p>
             ))}
-            <h2>Traditional background</h2>
-            <p>{t.background}</p>
-            <h2>What the procedure involves</h2>
-            <ol className="not-prose mt-6 space-y-4">
+            {t.extra && (
+              <>
+                <h2>{t.extra.heading}</h2>
+                <p>{t.extra.intro}</p>
+                {t.extra.items.map((it) => (
+                  <div key={it.title}>
+                    <h3>{it.title}</h3>
+                    <p>{it.text}</p>
+                  </div>
+                ))}
+                {t.extra.note && <p>{t.extra.note}</p>}
+              </>
+            )}
+            <h2>How Is {t.name} Performed?</h2>
+            {t.procedureIntro && <p>{t.procedureIntro}</p>}
+            <ol className="not-prose mt-6 space-y-5">
               {t.procedure.map((step, i) => (
-                <li key={step} className="flex gap-4">
+                <li key={step.title} className="flex gap-4">
                   <span className="grid size-9 shrink-0 place-items-center rounded-full bg-primary font-serif text-primary-foreground">
                     {i + 1}
                   </span>
-                  <span className="pt-1.5">{step}</span>
+                  <div className="pt-1.5">
+                    <h3 className="text-lg font-semibold">{step.title}</h3>
+                    <p className="mt-1 text-foreground/85">{step.text}</p>
+                  </div>
                 </li>
               ))}
             </ol>
-            <h2>Practitioner supervision</h2>
-            <p>
-              {t.name} is carried out by trained therapists at BBETTER Ayurveda under the supervision of our MD
-              Ayurveda doctors. The doctor decides the preparation, duration and number of sessions, and may change or
-              stop the plan based on how you respond.
-            </p>
+            <h2>Traditional Ayurvedic Purpose</h2>
+            {t.purpose.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+            {t.benefits && (
+              <>
+                <h2>{t.benefits.heading}</h2>
+                {t.benefits.intro && <p>{t.benefits.intro}</p>}
+                {t.benefits.items && (
+                  <ul>
+                    {t.benefits.items.map((b) => (
+                      <li key={b}>{b}</li>
+                    ))}
+                  </ul>
+                )}
+                {t.benefits.paragraphs?.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+                {t.benefits.note && <p><em>{t.benefits.note}</em></p>}
+              </>
+            )}
+            <h2>Frequently Asked Questions</h2>
+            {t.faqs.map((f) => (
+              <div key={f.q}>
+                <h3>{f.q}</h3>
+                <p>{f.a}</p>
+              </div>
+            ))}
           </article>
 
           <aside className="space-y-6 lg:sticky lg:top-28 lg:self-start">
             <div className="rounded-3xl bg-card p-7 shadow-soft">
               <h3 className="flex items-center gap-2 text-2xl">
-                <CheckCircle2 className="size-5 text-primary" aria-hidden /> May be considered for
+                <CheckCircle2 className="size-5 text-primary" aria-hidden /> {t.suitabilityHeading}
               </h3>
               <ul className="mt-4 space-y-3 text-sm leading-relaxed text-foreground/85">
-                {t.consideredFor.map((c) => (
+                {t.suitability.map((c) => (
                   <li key={c} className="flex gap-2">
                     <span className="mt-2 size-1.5 shrink-0 rounded-full bg-gold" aria-hidden />
                     {c}
@@ -122,7 +180,7 @@ function TherapyPage() {
             </div>
             <div className="rounded-3xl border border-gold/40 bg-gold-soft/60 p-7">
               <h3 className="flex items-center gap-2 text-2xl">
-                <AlertTriangle className="size-5 text-gold" aria-hidden /> Precautions
+                <AlertTriangle className="size-5 text-gold" aria-hidden /> {t.precautionsHeading}
               </h3>
               <ul className="mt-4 space-y-3 text-sm leading-relaxed text-foreground/85">
                 {t.precautions.map((c) => (
@@ -152,18 +210,64 @@ function TherapyPage() {
             )}
           </aside>
         </div>
-        <MedicalNote className="mt-14" />
+        <MedicalNote className="mt-14">
+          <p>
+            <strong className="font-semibold text-primary-deep">Medical Disclaimer:</strong> {THERAPY_DISCLAIMER}
+          </p>
+        </MedicalNote>
       </Section>
 
       <Section className="bg-surface">
-        <SectionHeading eyebrow="Explore" title="Other Ayurvedic Therapies" />
+        <div className="grid gap-10 lg:grid-cols-2">
+          <div>
+            <SectionHeading eyebrow="Our approach" title="Why Choose BBETTER Ayurveda?" sub={WHY_CHOOSE_INTRO} />
+            <ul className="-mt-4 space-y-3 text-foreground/85">
+              {WHY_CHOOSE_POINTS.map((p) => (
+                <li key={p} className="flex gap-3">
+                  <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />
+                  {p}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h2 className="text-3xl md:text-4xl">Visit Our Clinics in Hyderabad</h2>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2">
+              {BRANCHES.map((b) => (
+                <div key={b.id} className="rounded-3xl bg-card p-6 shadow-soft">
+                  <h3 className="text-xl">
+                    <Link to="/clinic/$slug" params={{ slug: b.id }} className="hover:text-primary">
+                      BBETTER Ayurveda – {b.shortName}
+                    </Link>
+                  </h3>
+                  <p className="mt-3 flex gap-2 text-sm text-foreground/85">
+                    <MapPin className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
+                    {b.addressFull}
+                  </p>
+                </div>
+              ))}
+            </div>
+            <p className="mt-5 text-sm text-foreground/85">{BRANCH_AVAILABILITY_NOTE}</p>
+            <p className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+              <span className="flex items-center gap-2"><Clock className="size-4 text-primary" aria-hidden /> Clinic timings: {SITE.timings}</span>
+              <a href={SITE.telHref} className="flex items-center gap-2 text-primary hover:underline"><Phone className="size-4" aria-hidden /> Appointments: {SITE.phoneDisplay}</a>
+            </p>
+          </div>
+        </div>
+      </Section>
+
+      <Section>
+        <SectionHeading eyebrow="Explore" title="Related Ayurvedic Therapies" />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {others.map((o) => (
             <TherapyCard key={o.slug} therapy={o} />
           ))}
         </div>
       </Section>
-      <CtaBand />
+      <CtaBand
+        title="Find the Right Ayurvedic Therapy for Your Needs"
+        text="Every individual has different health requirements. Consult our experienced Ayurvedic doctors to understand your condition and explore appropriate traditional treatment options. Visit BBETTER Ayurveda at Kukatpally or Nallagandla, Hyderabad."
+      />
     </>
   );
 }

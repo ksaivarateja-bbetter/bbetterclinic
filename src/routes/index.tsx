@@ -3,7 +3,7 @@ import { ArrowRight, GraduationCap, Languages, Leaf, MapPin, Stethoscope } from 
 import heroImg from "@/assets/hero-ayurveda.jpg";
 import deskImg from "@/assets/consultation-desk.jpg";
 import { BRANCHES, DOCTORS } from "@/config/site";
-import { THERAPIES } from "@/data/therapies";
+import { THERAPIES, THERAPY_SECTION_INTRO } from "@/data/therapies";
 import { CONCERN_CATEGORIES } from "@/data/health-concerns";
 import { seo } from "@/lib/seo";
 import { organizationLd } from "@/lib/schema";
@@ -180,12 +180,22 @@ function HomePage() {
         <SectionHeading
           eyebrow="Therapies"
           title="Experience Traditional Ayurvedic Therapies"
-          sub="Every therapy is recommended only after a consultation — not every therapy is suitable for every patient."
+          sub={THERAPY_SECTION_INTRO}
         />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {THERAPIES.map((t) => (
             <TherapyCard key={t.slug} therapy={t} />
           ))}
+        </div>
+        <div className="mt-12 text-center">
+          <h3 className="text-2xl md:text-3xl">Not sure which Ayurvedic therapy is appropriate for you?</h3>
+          <p className="mx-auto mt-3 max-w-2xl text-muted-foreground">
+            Consult our experienced Ayurvedic doctors at BBETTER Ayurveda. We assess your health requirements and
+            recommend suitable treatment options. Available at Kukatpally and Nallagandla, Hyderabad.
+          </p>
+          <Button asChild size="lg" className="mt-6">
+            <Link to="/book-appointment">Book Your Consultation</Link>
+          </Button>
         </div>
       </Section>
 
