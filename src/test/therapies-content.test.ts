@@ -21,6 +21,6 @@ describe("therapy content", () => {
     for (const t of THERAPIES) for (const r of t.relatedTherapies) expect(SLUGS).toContain(r);
   });
   it("uses the clinic-supplied Panchakarma SEO title", () => {
-    expect(THERAPIES[0].seoTitle).toBe("Panchakarma Treatment in Hyderabad | BBETTER Ayurveda");
+    expect(THERAPIES[0]?.seoTitle).toBe("Panchakarma Treatment in Hyderabad | BBETTER Ayurveda");
   });
 });
