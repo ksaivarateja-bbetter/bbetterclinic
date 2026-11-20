@@ -51,13 +51,13 @@ const HW = "hair-womens-health";
 
 export const HEALTH_CONCERNS: HealthConcern[] = [
   // Joint & Bone
-  { slug: "knee-pain", name: "Knee Pain", category: "joint-bone", page: J, short: "Assessment of knee pain and stiffness, with therapies such as Janu Basti considered where suitable." },
-  { slug: "joint-pain", name: "Joint Pain", category: "joint-bone", page: J, short: "Consultation for aching or stiff joints, looking at activity, diet and any existing reports." },
+  { slug: "knee-pain", name: "Knee Pain", category: "joint-bone", page: "knee-pain", short: "Assessment of knee pain and stiffness, with therapies such as Janu Basti considered where suitable." },
+  { slug: "joint-pain", name: "Joint Pain", category: "joint-bone", page: "joint-pain", short: "Consultation for aching or stiff joints, looking at activity, diet and any existing reports." },
   { slug: "lower-back-pain", name: "Lower Back Pain", category: "joint-bone", page: J, short: "Evaluation of lower back discomfort, posture and routine, with Kati Basti considered if appropriate." },
   { slug: "neck-cervical-pain", name: "Neck / Cervical Pain", category: "joint-bone", page: J, short: "Consultation for neck stiffness and cervical discomfort, including work posture and screen habits." },
   { slug: "shoulder-pain", name: "Shoulder Pain", category: "joint-bone", page: J, short: "Assessment of shoulder pain and restricted movement, alongside any scans you already have." },
   { slug: "muscle-stiffness", name: "Muscle Stiffness", category: "joint-bone", page: J, short: "Guidance for muscle tightness and stiffness, with Abhyanga considered where suitable." },
-  { slug: "osteoarthritis", name: "Osteoarthritis", category: "joint-bone", page: J, short: "Supportive consultation for osteoarthritis symptoms, focused on comfort, mobility and routine." },
+  { slug: "osteoarthritis", name: "Osteoarthritis", category: "joint-bone", page: "osteoarthritis", short: "Supportive consultation for osteoarthritis symptoms, focused on comfort, mobility and routine." },
   { slug: "low-bone-density", name: "Low Bone Density", category: "joint-bone", page: J, short: "Supportive diet and lifestyle guidance alongside your physician's bone-density monitoring.", monitoring: true },
 
   // Digestive

@@ -1,3 +1,5 @@
+import { JOINT_HEALTH_PAGES } from "./joint-health";
+
 export type ConcernIcon =
   | "bone"
   | "leaf"
@@ -30,38 +32,7 @@ export interface TreatmentCategory {
 }
 
 export const TREATMENTS: TreatmentCategory[] = [
-  {
-    slug: "joint-musculoskeletal-health",
-    name: "Joint and Musculoskeletal Health",
-    icon: "bone",
-    intro: "Consultations for joint, back and muscle-related concerns.",
-    conditions: [
-      "Knee Pain",
-      "Joint Pain",
-      "Arthritis-related Symptoms",
-      "Back Pain",
-      "Neck Pain",
-      "Sciatica-related Symptoms",
-      "Muscle Stiffness",
-    ],
-    h1: "Ayurvedic Consultation for Joint & Musculoskeletal Concerns",
-    seoTitle: "Ayurvedic Consultation for Knee, Back & Joint Pain | BBETTER Ayurveda Hyderabad",
-    seoDescription:
-      "Consult MD Ayurveda doctors in Kukatpally and Nallagandla for knee, back, neck and joint concerns. Individual assessment and suitable therapy recommendations.",
-    body: [
-      "Joint and back discomfort can affect how you walk, work and sleep. Our doctors begin by understanding your symptoms, daily routine, previous treatments and any reports or scans you already have.",
-      "Based on this assessment, the doctor may suggest Ayurvedic medicines, dietary and activity guidance, and — where suitable — external therapies such as Janu Basti, Kati Basti or Abhyanga.",
-    ],
-    approach: [
-      "History, examination and review of existing reports",
-      "Discussion of lifestyle, posture and activity",
-      "Individual recommendations, which may include therapies",
-      "Follow-up to review progress and adjust the plan",
-    ],
-    relatedTherapies: ["janu-basti", "kati-basti", "abhyanga", "basti"],
-    seekUrgentCare:
-      "Seek urgent conventional medical care for severe injury, sudden inability to bear weight, loss of bladder or bowel control, or sudden weakness or numbness.",
-  },
+  ...JOINT_HEALTH_PAGES,
   {
     slug: "digestive-health",
     name: "Digestive Health",

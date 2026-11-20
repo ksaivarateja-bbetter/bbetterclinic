@@ -1,3 +1,8 @@
+# Joint & Bone Health — Batch 1
+- [x] Upgrade the existing category URL and add seven dedicated condition pages from the supplied document.
+- [x] Verify metadata, internal links, precautions and desktop/tablet/mobile layouts; 24 page/viewport checks, navigation to therapy/booking and all 46 tests pass. No publish performed.
+- [ ] Obtain doctor approval before publishing Batch 1 medical content; blocked by clinic review.
+
 # Appointment form without doctor selection
 - [x] Remove doctor input and validation; forward a blank Doctor value without changing sheet columns or messages.
 - [x] Verify validation, Apps Script row writing, and preview layouts/submission; 17 focused tests pass and preview submission reaches Google.

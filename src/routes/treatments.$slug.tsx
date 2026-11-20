@@ -5,6 +5,8 @@ import { getTreatment, TREATMENTS } from "@/data/treatments";
 import { getTherapy } from "@/data/therapies";
 import { DOCTORS } from "@/config/site";
 import { breadcrumbLd, seo } from "@/lib/seo";
+import { getJointHealthPage } from "@/data/joint-health";
+import { JointHealthPage } from "@/components/site/JointHealthPage";
 import { Button } from "@/components/ui/button";
 import { MedicalNote, PageHeader, Section, SectionHeading } from "@/components/site/Blocks";
 import { DoctorCard, TherapyCard } from "@/components/site/Cards";
@@ -20,12 +22,20 @@ export const Route = createFileRoute("/treatments/$slug")({
   head: ({ loaderData }) => {
     if (!loaderData) return { meta: [{ title: "Page not found | BBETTER Ayurveda" }, { name: "robots", content: "noindex" }] };
     const t = loaderData.treatment;
+    const jointPage = getJointHealthPage(t.slug);
+    const metadata = seo({ title: t.seoTitle, description: t.seoDescription, path: `/treatments/${t.slug}` });
+    const pageUrl = `https://bbetterclinic.lovable.app/treatments/${t.slug}`;
     return {
-      ...seo({ title: t.seoTitle, description: t.seoDescription, path: `/treatments/${t.slug}` }),
+      ...metadata,
+      ...(jointPage ? {
+        meta: [...metadata.meta.filter((m) => !("property" in m && m.property === "og:url")), { property: "og:url", content: pageUrl }],
+        links: [{ rel: "canonical", href: pageUrl }],
+      } : {}),
       scripts: [
         breadcrumbLd([
           { name: "Home", path: "/" },
           { name: "Treatments", path: "/treatments" },
+          ...(t.slug !== "joint-musculoskeletal-health" && getJointHealthPage(t.slug) ? [{ name: "Joint & Bone Health", path: "/treatments/joint-musculoskeletal-health" }] : []),
           { name: t.name, path: `/treatments/${t.slug}` },
         ]),
       ],
@@ -39,6 +49,8 @@ function TreatmentPage() {
   const therapies = t.relatedTherapies.map(getTherapy).filter((x): x is NonNullable<typeof x> => !!x);
   const others = TREATMENTS.filter((x) => x.slug !== t.slug);
   const concerns = concernsForPage(t.slug);
+  const jointPage = getJointHealthPage(t.slug);
+  if (jointPage) return <JointHealthPage page={jointPage} />;
 
   return (
     <>
