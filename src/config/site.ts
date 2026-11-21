@@ -8,11 +8,8 @@ export const SITE = {
   city: "Hyderabad",
   region: "Telangana",
   country: "IN",
-  /**
-   * Public website address, e.g. "https://www.bbetterayurveda.com" (no trailing slash).
-   * Used for canonical URLs and structured data. Leave empty until the domain is confirmed.
-   */
-  url: (import.meta.env['VITE_SITE_URL'] as string | undefined)?.replace(/\/$/, "") || "https://bbetter.co",
+  /** Confirmed production website address, without a trailing slash. */
+  url: (import.meta.env['VITE_SITE_URL'] as string | undefined)?.replace(/\/$/, "") || "https://bbetterclinic.vercel.app",
   phoneDisplay: "+91 92475 34449",
   phoneE164: "+919247534449",
   telHref: "tel:+919247534449",

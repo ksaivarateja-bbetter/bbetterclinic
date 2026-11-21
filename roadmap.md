@@ -1,3 +1,10 @@
+# Batch 1 pre-publication review
+- [x] Replace incorrect canonical, Open Graph and sitemap URLs with https://bbetterclinic.vercel.app without changing slugs.
+- [x] Reverify all eight Batch 1 pages, 39 internal links, CTAs, branches, Maps, WhatsApp/call controls, metadata and mobile layouts.
+- [x] Confirm doctor-free appointment handling in current code without changing the working form or Google integration; all 17 focused tests pass.
+- [x] Identify the existing doctor qualification/experience source without changing profiles: original clinic brief lines 287–303 and DOCTORS in src/config/site.ts.
+- [x] Prepare the final report without publishing or deploying; 55/55 tests pass and the preview build reports OK.
+
 # Joint & Bone Health — Batch 1
 - [x] Upgrade the existing category URL and add seven dedicated condition pages from the supplied document.
 - [x] Verify metadata, internal links, precautions and desktop/tablet/mobile layouts; 24 page/viewport checks, navigation to therapy/booking and all 46 tests pass. No publish performed.
@@ -6,16 +13,16 @@
 # Appointment form without doctor selection
 - [x] Remove doctor input and validation; forward a blank Doctor value without changing sheet columns or messages.
 - [x] Verify validation, Apps Script row writing, and preview layouts/submission; 17 focused tests pass and preview submission reaches Google.
-- [ ] Fix the reported live failure and verify a real sheet lead/Vercel submission: reproduced again on Nov 18; Google returns HTTP 200 with "doctor not at branch". Repository code and all 17 tests already accept doctor-free requests. Blocked by access to update the existing Google Apps Script deployment and unavailable Vercel URL/deployment access.
+- [x] Clinic confirmed the deployed doctor-free appointment issue was resolved; current repository code and all 17 focused tests keep Doctor optional and the Sheet column blank. No live lead was submitted during the Nov 21 pre-publication review.
 
 # Doctor photograph deployment
 - [x] Copy original PNGs into public/images/doctors and update shared paths.
 - [x] Verify unchanged image bytes, HTTP 200 at all three new paths, doctor cards and profile pages; public PNGs are tracked for deployment and the automated build reports OK.
-- [ ] Inspect Vercel production output and live image responses after deployment; blocked by unavailable Vercel URL/output access.
+- [ ] Inspect Vercel production output and live image responses after the next authorized deployment; deployment is deferred by the clinic's Nov 21 instruction.
 
 # Patient stories
 - [x] Serve the four unchanged original thumbnails from public paths; all return HTTP 200 and display on both pages at desktop and phone sizes, tests pass and automated build reports OK.
-- [ ] Confirm thumbnail responses on live Vercel after redeployment; blocked by unavailable Vercel URL/deployment access.
+- [ ] Confirm thumbnail responses on live Vercel after the next authorized deployment; deployment is deferred by the clinic's Nov 21 instruction.
 - [x] Add four supplied videos to homepage and patient experiences page.
 - [x] Keep branch Google reviews separate without invented data.
 - [x] Verify all four dialog controls, iframe teardown, thumbnails and desktop/mobile layouts; YouTube playback itself could not be confirmed because the external player remained blank in the test browser.

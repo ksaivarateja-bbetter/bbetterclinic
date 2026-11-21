@@ -22,15 +22,9 @@ export const Route = createFileRoute("/treatments/$slug")({
   head: ({ loaderData }) => {
     if (!loaderData) return { meta: [{ title: "Page not found | BBETTER Ayurveda" }, { name: "robots", content: "noindex" }] };
     const t = loaderData.treatment;
-    const jointPage = getJointHealthPage(t.slug);
     const metadata = seo({ title: t.seoTitle, description: t.seoDescription, path: `/treatments/${t.slug}` });
-    const pageUrl = `https://bbetterclinic.lovable.app/treatments/${t.slug}`;
     return {
       ...metadata,
-      ...(jointPage ? {
-        meta: [...metadata.meta.filter((m) => !("property" in m && m.property === "og:url")), { property: "og:url", content: pageUrl }],
-        links: [{ rel: "canonical", href: pageUrl }],
-      } : {}),
       scripts: [
         breadcrumbLd([
           { name: "Home", path: "/" },
