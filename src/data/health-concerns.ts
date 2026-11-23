@@ -62,11 +62,11 @@ export const HEALTH_CONCERNS: HealthConcern[] = [
 
   // Digestive
   { slug: "gas", name: "Gas", category: "digestive", page: D, short: "Consultation for recurring gas, looking closely at meal timing, food choices and digestion." },
-  { slug: "acidity", name: "Acidity", category: "digestive", page: D, short: "Assessment of acidity and heartburn patterns, with individual diet and routine guidance." },
-  { slug: "constipation", name: "Constipation", category: "digestive", page: D, short: "Evaluation of bowel habits, fluid intake and diet, with suitable recommendations." },
+  { slug: "acidity", name: "Acidity", category: "digestive", page: "acidity", short: "Assessment of acidity and heartburn patterns, with individual diet and routine guidance." },
+  { slug: "constipation", name: "Constipation", category: "digestive", page: "constipation", short: "Evaluation of bowel habits, fluid intake and diet, with suitable recommendations." },
   { slug: "indigestion", name: "Indigestion", category: "digestive", page: D, short: "Consultation for heaviness or discomfort after meals, based on the Ayurvedic view of Agni." },
-  { slug: "piles-hemorrhoids", name: "Piles / Hemorrhoids", category: "digestive", page: D, short: "Discreet consultation for piles-related symptoms, with diet and bowel-habit guidance." },
-  { slug: "fatty-liver", name: "Fatty Liver", category: "digestive", page: D, short: "Supportive diet and lifestyle guidance, with continued liver tests and physician follow-up.", monitoring: true },
+  { slug: "piles-hemorrhoids", name: "Piles / Hemorrhoids", category: "digestive", page: "piles", short: "Discreet consultation for piles-related symptoms, with diet and bowel-habit guidance." },
+  { slug: "fatty-liver", name: "Fatty Liver", category: "digestive", page: "fatty-liver", short: "Supportive diet and lifestyle guidance, with continued liver tests and physician follow-up.", monitoring: true },
   { slug: "bloating", name: "Bloating", category: "digestive", page: D, short: "Assessment of bloating and fullness, including food triggers and eating patterns." },
 
   // Heart & Circulatory

@@ -1,3 +1,9 @@
+# Digestive Health — Batch 2
+- [x] Update the original category and six condition destinations using only supplied content.
+- [x] Verify routes, production metadata, related links, booking CTAs and desktop/tablet/mobile layouts; 61 tests, 21 page/viewport checks, 42 booking clicks and 33 internal links pass.
+- [x] Prepare the Batch 2 report; no publish or deployment command was run.
+- [ ] Publish Batch 2 only after explicit clinic approval; blocked by publication restriction and the document's medical-review status.
+
 # Batch 1 pre-publication review
 - [x] Replace incorrect canonical, Open Graph and sitemap URLs with https://bbetterclinic.vercel.app without changing slugs.
 - [x] Reverify all eight Batch 1 pages, 39 internal links, CTAs, branches, Maps, WhatsApp/call controls, metadata and mobile layouts.

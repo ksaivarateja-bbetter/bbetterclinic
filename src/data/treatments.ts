@@ -1,4 +1,5 @@
 import { JOINT_HEALTH_PAGES } from "./joint-health";
+import { DIGESTIVE_HEALTH_PAGES } from "./digestive-health";
 
 export type ConcernIcon =
   | "bone"
@@ -33,32 +34,7 @@ export interface TreatmentCategory {
 
 export const TREATMENTS: TreatmentCategory[] = [
   ...JOINT_HEALTH_PAGES,
-  {
-    slug: "digestive-health",
-    name: "Digestive Health",
-    icon: "leaf",
-    intro: "Consultations for common digestive concerns.",
-    conditions: ["Acidity", "Constipation", "Indigestion", "Digestive Discomfort", "Piles-related Symptoms"],
-    h1: "Ayurvedic Consultation for Digestive Health",
-    seoTitle: "Ayurvedic Consultation for Acidity & Digestive Concerns | BBETTER Ayurveda Hyderabad",
-    seoDescription:
-      "Discuss acidity, constipation, indigestion and piles-related symptoms with experienced Ayurvedic doctors at BBETTER Ayurveda, Kukatpally & Nallagandla.",
-    body: [
-      "In Ayurveda, digestion (Agni) is considered central to overall health. During your consultation, the doctor will ask about your meals, timing, sleep, stress and bowel habits.",
-      "Recommendations may include dietary adjustments, daily-routine guidance and Ayurvedic medicines. Some patients may be assessed for procedures such as Virechana or Basti.",
-    ],
-    approach: [
-      "Detailed history of symptoms and eating patterns",
-      "Assessment of constitution (Prakriti) and current state",
-      "Personalised diet and routine guidance",
-      "Medicines or therapies where appropriate, with follow-up",
-    ],
-    relatedTherapies: ["virechana", "basti", "panchakarma"],
-    monitoringNote:
-      "Fatty liver needs periodic liver tests and follow-up with your physician or gastroenterologist. Please continue any prescribed medicines.",
-    seekUrgentCare:
-      "Seek urgent medical care for blood in stools or vomit, severe abdominal pain, unexplained weight loss or persistent vomiting.",
-  },
+  ...DIGESTIVE_HEALTH_PAGES,
   {
     slug: "skin-health",
     name: "Skin Health",
