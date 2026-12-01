@@ -1,3 +1,8 @@
+# Heart & Circulatory Health — Batch 3
+- [x] Preserve the original category URL and add both supplied condition pages with complete content and safeguards.
+- [x] Verify all three routes at desktop/tablet/mobile, complete source wording and FAQs, production metadata, sitemap, nine internal destinations and 18 booking clicks; all 65 automated tests pass. Prepare final review report without publishing or deploying.
+- [ ] Obtain doctor review and explicit approval before publication; blocked by preview-only restriction. Do not publish or deploy.
+
 # Digestive Health — Batch 2
 - [x] Update the original category and six condition destinations using only supplied content.
 - [x] Verify routes, production metadata, related links, booking CTAs and desktop/tablet/mobile layouts; 61 tests, 21 page/viewport checks, 42 booking clicks and 33 internal links pass.

@@ -1,5 +1,6 @@
 import { JOINT_HEALTH_PAGES } from "./joint-health";
 import { DIGESTIVE_HEALTH_PAGES } from "./digestive-health";
+import { HEART_HEALTH_PAGES } from "./heart-health";
 
 export type ConcernIcon =
   | "bone"
@@ -35,6 +36,7 @@ export interface TreatmentCategory {
 export const TREATMENTS: TreatmentCategory[] = [
   ...JOINT_HEALTH_PAGES,
   ...DIGESTIVE_HEALTH_PAGES,
+  ...HEART_HEALTH_PAGES,
   {
     slug: "skin-health",
     name: "Skin Health",
@@ -126,32 +128,6 @@ export const TREATMENTS: TreatmentCategory[] = [
     relatedTherapies: ["nasya", "shirodhara", "panchakarma"],
     seekUrgentCare:
       "Seek urgent medical care for the 'worst headache of your life', headache with weakness or confusion, very high or very low blood sugar, or heavy bleeding.",
-  },
-  {
-    slug: "heart-circulatory-health",
-    name: "Heart and Circulatory Health",
-    icon: "heart-pulse",
-    intro: "Supportive consultations for blood pressure, cholesterol, uric acid and circulation concerns.",
-    conditions: ["High Blood Pressure", "High Cholesterol", "High Uric Acid", "Circulation Problems"],
-    h1: "Supportive Ayurvedic Consultation for Heart & Circulatory Health",
-    seoTitle: "Ayurvedic Support for Blood Pressure & Cholesterol | BBETTER Ayurveda Hyderabad",
-    seoDescription:
-      "Supportive Ayurvedic consultations for blood pressure, cholesterol, uric acid and circulation concerns at BBETTER Ayurveda, Kukatpally & Nallagandla.",
-    body: [
-      "Blood pressure, cholesterol and uric acid levels are closely linked with diet, activity, sleep and stress. During the consultation, the doctor reviews your recent reports, current medicines and daily routine.",
-      "Ayurvedic care for these concerns is offered as support alongside your ongoing medical treatment — not as a replacement. Recommendations may include diet and lifestyle guidance and, where suitable, Ayurvedic medicines.",
-    ],
-    approach: [
-      "Review of recent blood tests, BP readings and current medicines",
-      "Diet, activity, sleep and stress assessment",
-      "Supportive recommendations where suitable",
-      "Follow-up, with continued monitoring by your treating physician",
-    ],
-    relatedTherapies: ["abhyanga", "panchakarma"],
-    monitoringNote:
-      "Please continue regular BP, cholesterol and uric acid monitoring with your physician or cardiologist, and do not stop or change prescribed medicines without their advice.",
-    seekUrgentCare:
-      "Seek emergency care immediately for chest pain, breathlessness, fainting, sudden weakness on one side of the body, or a very high BP reading with headache or blurred vision.",
   },
   {
     slug: "metabolic-health",

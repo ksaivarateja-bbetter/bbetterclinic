@@ -70,12 +70,12 @@ export const HEALTH_CONCERNS: HealthConcern[] = [
   { slug: "bloating", name: "Bloating", category: "digestive", page: D, short: "Assessment of bloating and fullness, including food triggers and eating patterns." },
 
   // Heart & Circulatory
-  { slug: "varicose-veins", name: "Varicose Veins", category: "heart-circulatory", page: V, short: "Consultation for visible veins, leg heaviness and aching, with lifestyle and activity advice." },
+  { slug: "varicose-veins", name: "Varicose Veins", category: "heart-circulatory", page: "varicose-veins", short: "Consultation for visible veins, leg heaviness and aching, with lifestyle and activity advice." },
   { slug: "high-blood-pressure", name: "High Blood Pressure", category: "heart-circulatory", page: H, short: "Supportive lifestyle guidance alongside regular BP monitoring and your prescribed medicines.", monitoring: true },
   { slug: "high-cholesterol", name: "High Cholesterol", category: "heart-circulatory", page: H, short: "Diet and activity guidance as support, with ongoing lipid tests by your physician.", monitoring: true },
   { slug: "high-uric-acid", name: "High Uric Acid", category: "heart-circulatory", page: H, short: "Diet and routine guidance for raised uric acid, with continued blood-test monitoring.", monitoring: true },
   { slug: "leg-swelling", name: "Leg Swelling", category: "heart-circulatory", page: V, short: "Assessment of leg swelling and heaviness; some causes need medical tests first.", monitoring: true },
-  { slug: "circulation-problems", name: "Circulation Problems", category: "heart-circulatory", page: H, short: "Consultation for cold limbs or poor circulation, with referral where further tests are needed.", monitoring: true },
+  { slug: "circulation-problems", name: "Circulation Problems", category: "heart-circulatory", page: "poor-circulation", short: "Consultation for cold limbs or poor circulation, with referral where further tests are needed.", monitoring: true },
 
   // Metabolic
   { slug: "type-2-diabetes", name: "Type 2 Diabetes", category: "metabolic", page: M, short: "Supportive diet and routine guidance alongside your diabetes medicines and sugar monitoring.", monitoring: true },

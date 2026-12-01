@@ -9,6 +9,8 @@ import { getJointHealthPage } from "@/data/joint-health";
 import { JointHealthPage } from "@/components/site/JointHealthPage";
 import { getDigestiveHealthPage } from "@/data/digestive-health";
 import { DigestiveHealthPage } from "@/components/site/DigestiveHealthPage";
+import { getHeartHealthPage } from "@/data/heart-health";
+import { HeartHealthPage } from "@/components/site/HeartHealthPage";
 import { Button } from "@/components/ui/button";
 import { MedicalNote, PageHeader, Section, SectionHeading } from "@/components/site/Blocks";
 import { DoctorCard, TherapyCard } from "@/components/site/Cards";
@@ -33,6 +35,7 @@ export const Route = createFileRoute("/treatments/$slug")({
           { name: "Treatments", path: "/treatments" },
           ...(t.slug !== "joint-musculoskeletal-health" && getJointHealthPage(t.slug) ? [{ name: "Joint & Bone Health", path: "/treatments/joint-musculoskeletal-health" }] : []),
           ...(t.slug !== "digestive-health" && getDigestiveHealthPage(t.slug) ? [{ name: "Digestive Health", path: "/treatments/digestive-health" }] : []),
+          ...(t.slug !== "heart-circulatory-health" && getHeartHealthPage(t.slug) ? [{ name: "Heart & Circulatory Health", path: "/treatments/heart-circulatory-health" }] : []),
           { name: t.name, path: `/treatments/${t.slug}` },
         ]),
       ],
@@ -50,6 +53,8 @@ function TreatmentPage() {
   if (jointPage) return <JointHealthPage page={jointPage} />;
   const digestivePage = getDigestiveHealthPage(t.slug);
   if (digestivePage) return <DigestiveHealthPage page={digestivePage} />;
+  const heartPage = getHeartHealthPage(t.slug);
+  if (heartPage) return <HeartHealthPage page={heartPage} />;
 
   return (
     <>
