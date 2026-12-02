@@ -1,6 +1,7 @@
 import { JOINT_HEALTH_PAGES } from "./joint-health";
 import { DIGESTIVE_HEALTH_PAGES } from "./digestive-health";
 import { HEART_HEALTH_PAGES } from "./heart-health";
+import { METABOLIC_HEALTH_PAGES } from "./metabolic-health";
 
 export type ConcernIcon =
   | "bone"
@@ -37,6 +38,7 @@ export const TREATMENTS: TreatmentCategory[] = [
   ...JOINT_HEALTH_PAGES,
   ...DIGESTIVE_HEALTH_PAGES,
   ...HEART_HEALTH_PAGES,
+  ...METABOLIC_HEALTH_PAGES,
   {
     slug: "skin-health",
     name: "Skin Health",
@@ -128,39 +130,6 @@ export const TREATMENTS: TreatmentCategory[] = [
     relatedTherapies: ["nasya", "shirodhara", "panchakarma"],
     seekUrgentCare:
       "Seek urgent medical care for the 'worst headache of your life', headache with weakness or confusion, very high or very low blood sugar, or heavy bleeding.",
-  },
-  {
-    slug: "metabolic-health",
-    name: "Metabolic Health",
-    icon: "gauge",
-    intro: "Supportive consultations for diabetes, weight, thyroid and metabolic concerns.",
-    conditions: [
-      "Type 2 Diabetes",
-      "Overweight / Obesity",
-      "Abdominal Fat",
-      "Thyroid Disorders",
-      "Insulin Resistance",
-      "Metabolic Syndrome",
-    ],
-    h1: "Supportive Ayurvedic Consultation for Metabolic Health",
-    seoTitle: "Ayurvedic Support for Diabetes, Weight & Thyroid | BBETTER Ayurveda Hyderabad",
-    seoDescription:
-      "Supportive Ayurvedic consultations for type 2 diabetes, weight, thyroid and metabolic concerns with MD Ayurveda doctors in Kukatpally & Nallagandla.",
-    body: [
-      "Metabolic concerns such as type 2 diabetes, weight gain and thyroid imbalance usually develop over time and are influenced by diet, activity, sleep and stress. The doctor starts with your reports, current medicines and daily routine.",
-      "Ayurvedic recommendations — diet, routine, activity and, where suitable, medicines — are offered as support alongside your existing medical care. Results vary from person to person.",
-    ],
-    approach: [
-      "Review of HbA1c, thyroid, lipid and other recent reports",
-      "Diet, activity and routine assessment",
-      "Supportive, individual recommendations",
-      "Regular follow-up alongside your physician's monitoring",
-    ],
-    relatedTherapies: ["panchakarma", "abhyanga", "virechana"],
-    monitoringNote:
-      "Keep testing blood sugar and thyroid levels as advised by your physician or endocrinologist. Never stop or reduce diabetes or thyroid medicines without your treating doctor's advice.",
-    seekUrgentCare:
-      "Seek urgent medical care for very high or very low blood sugar, confusion, fainting, excessive thirst with vomiting, or a rapid heartbeat.",
   },
   {
     slug: "neurological-pain-concerns",

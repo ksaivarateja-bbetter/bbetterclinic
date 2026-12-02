@@ -78,8 +78,8 @@ export const HEALTH_CONCERNS: HealthConcern[] = [
   { slug: "circulation-problems", name: "Circulation Problems", category: "heart-circulatory", page: "poor-circulation", short: "Consultation for cold limbs or poor circulation, with referral where further tests are needed.", monitoring: true },
 
   // Metabolic
-  { slug: "type-2-diabetes", name: "Type 2 Diabetes", category: "metabolic", page: M, short: "Supportive diet and routine guidance alongside your diabetes medicines and sugar monitoring.", monitoring: true },
-  { slug: "overweight-obesity", name: "Overweight / Obesity", category: "metabolic", page: M, short: "Individual guidance on diet, activity and routine to support healthy weight management." },
+  { slug: "type-2-diabetes", name: "Type 2 Diabetes", category: "metabolic", page: "diabetes", short: "Supportive diet and routine guidance alongside your diabetes medicines and sugar monitoring.", monitoring: true },
+  { slug: "overweight-obesity", name: "Overweight / Obesity", category: "metabolic", page: "obesity", short: "Individual guidance on diet, activity and routine to support healthy weight management." },
   { slug: "abdominal-fat", name: "Abdominal Fat", category: "metabolic", page: M, short: "Lifestyle-focused consultation for central weight gain and related metabolic risk." },
   { slug: "thyroid-disorders", name: "Thyroid Disorders", category: "metabolic", page: M, short: "Supportive care alongside your thyroid medicines and regular thyroid tests.", monitoring: true },
   { slug: "insulin-resistance", name: "Insulin Resistance", category: "metabolic", page: M, short: "Diet, activity and sleep guidance as support, with continued blood-sugar monitoring.", monitoring: true },

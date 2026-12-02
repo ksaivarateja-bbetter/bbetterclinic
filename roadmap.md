@@ -1,3 +1,8 @@
+# Metabolic Health — Batch 4
+- [x] Update the existing metabolic category and add four condition pages using complete supplied content and safeguards; no duplicate category or automatic therapy assignments.
+- [x] Verify 186 source items, all 20 FAQs, 15 desktop/tablet/mobile checks, 32 internal destinations, 30 booking clicks, metadata and sitemap; all 70 tests pass, preview build OK and previous batches/integration files untouched. Final review report prepared without publication or deployment.
+- [ ] Obtain BBETTER doctor review and explicit publication approval; preview only, do not publish or deploy.
+
 # Heart & Circulatory Health — Batch 3
 - [x] Preserve the original category URL and add both supplied condition pages with complete content and safeguards.
 - [x] Verify all three routes at desktop/tablet/mobile, complete source wording and FAQs, production metadata, sitemap, nine internal destinations and 18 booking clicks; all 65 automated tests pass. Prepare final review report without publishing or deploying.
