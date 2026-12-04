@@ -2,6 +2,7 @@ import { JOINT_HEALTH_PAGES } from "./joint-health";
 import { DIGESTIVE_HEALTH_PAGES } from "./digestive-health";
 import { HEART_HEALTH_PAGES } from "./heart-health";
 import { METABOLIC_HEALTH_PAGES } from "./metabolic-health";
+import { SKIN_HEALTH_PAGES } from "./skin-health";
 
 export type ConcernIcon =
   | "bone"
@@ -39,28 +40,7 @@ export const TREATMENTS: TreatmentCategory[] = [
   ...DIGESTIVE_HEALTH_PAGES,
   ...HEART_HEALTH_PAGES,
   ...METABOLIC_HEALTH_PAGES,
-  {
-    slug: "skin-health",
-    name: "Skin Health",
-    icon: "sparkles",
-    intro: "Consultations for long-standing skin-related concerns.",
-    conditions: ["Psoriasis", "Skin-related Concerns", "Other Chronic Skin Conditions"],
-    h1: "Ayurvedic Consultation for Skin Health",
-    seoTitle: "Ayurvedic Consultation for Psoriasis & Skin Concerns | BBETTER Ayurveda Hyderabad",
-    seoDescription:
-      "Consult Ayurvedic doctors in Hyderabad about psoriasis and chronic skin concerns. Individual assessment at our Kukatpally and Nallagandla clinics.",
-    body: [
-      "Chronic skin conditions often fluctuate and can be influenced by diet, stress, sleep and season. Our doctors take time to understand your history and any treatments you are using.",
-      "Plans are individual and may combine internal medicines, diet and lifestyle guidance and, where suitable, procedures such as Virechana. Skin conditions can take time, and responses vary.",
-    ],
-    approach: [
-      "Review of history, triggers and current treatments",
-      "Examination and assessment",
-      "Individual plan — medicines, diet, routine and therapies if suitable",
-      "Regular follow-up to monitor response",
-    ],
-    relatedTherapies: ["virechana", "panchakarma", "abhyanga"],
-  },
+  ...SKIN_HEALTH_PAGES,
   {
     slug: "vascular-health",
     name: "Vascular Health",

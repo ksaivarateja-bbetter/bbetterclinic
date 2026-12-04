@@ -1,3 +1,8 @@
+# Skin Health — Batch 5
+- [x] Update the existing skin-health category and add psoriasis, eczema, acne and hair/scalp pages using the complete supplied content; no duplicate category or automatic therapy assignments.
+- [x] Verify 144 source items, all 20 FAQs, 15 desktop/tablet/mobile checks, 10 booking clicks, production metadata, five sitemap entries and 23 previous-batch routes; all 75 tests pass, preview build OK and integrations unchanged. Final review report prepared without live leads, publication or deployment.
+- [ ] Obtain BBETTER doctor review and explicit publication approval; preview only, do not publish or deploy.
+
 # Metabolic Health — Batch 4
 - [x] Update the existing metabolic category and add four condition pages using complete supplied content and safeguards; no duplicate category or automatic therapy assignments.
 - [x] Verify 186 source items, all 20 FAQs, 15 desktop/tablet/mobile checks, 32 internal destinations, 30 booking clicks, metadata and sitemap; all 70 tests pass, preview build OK and previous batches/integration files untouched. Final review report prepared without publication or deployment.

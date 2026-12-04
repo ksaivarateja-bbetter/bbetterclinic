@@ -86,8 +86,8 @@ export const HEALTH_CONCERNS: HealthConcern[] = [
   { slug: "metabolic-syndrome", name: "Metabolic Syndrome", category: "metabolic", page: M, short: "A combined look at weight, sugar, BP and cholesterol, alongside your physician's care.", monitoring: true },
 
   // Skin
-  { slug: "psoriasis", name: "Psoriasis", category: "skin", page: S, short: "Consultation for long-standing psoriasis, looking at triggers, diet, stress and season." },
-  { slug: "eczema", name: "Eczema", category: "skin", page: S, short: "Assessment of eczema flare-ups and skin care routine, with individual recommendations." },
+  { slug: "psoriasis", name: "Psoriasis", category: "skin", page: "psoriasis", short: "Consultation for long-standing psoriasis, looking at triggers, diet, stress and season." },
+  { slug: "eczema", name: "Eczema", category: "skin", page: "eczema", short: "Assessment of eczema flare-ups and skin care routine, with individual recommendations." },
   { slug: "dry-skin", name: "Dry Skin", category: "skin", page: S, short: "Guidance for persistent dryness, including diet, hydration and oil-based routines." },
   { slug: "itching-allergies", name: "Itching / Allergies", category: "skin", page: S, short: "Consultation for recurring itching and skin allergies, with attention to possible triggers." },
   { slug: "skin-discoloration-spots", name: "Skin Discoloration / Spots", category: "skin", page: S, short: "Assessment of uneven pigmentation and spots; some changes need a dermatologist's review." },
@@ -107,7 +107,7 @@ export const HEALTH_CONCERNS: HealthConcern[] = [
   { slug: "sexual-health-concerns", name: "Sexual Health Concerns", category: "mens", page: MH, short: "Private consultation looking at general health, stress, sleep and lifestyle." },
 
   // Hair & Women's
-  { slug: "hair-loss", name: "Hair Loss", category: "hair-womens", page: HW, short: "Assessment of hair fall, including diet, stress, scalp care and any blood reports." },
+  { slug: "hair-loss", name: "Hair Loss", category: "hair-womens", page: "hair-scalp-conditions", short: "Assessment of hair fall, including diet, stress, scalp care and any blood reports." },
   { slug: "pcos", name: "PCOS", category: "hair-womens", page: HW, short: "Supportive diet and routine guidance for PCOS, alongside your gynaecologist's care." },
   { slug: "hormonal-imbalance", name: "Hormonal Imbalance", category: "hair-womens", page: HW, short: "Consultation for cycle changes and hormonal symptoms, with reports reviewed carefully.", monitoring: true },
   { slug: "menopause-symptoms", name: "Menopause Symptoms", category: "hair-womens", page: HW, short: "Guidance for hot flushes, sleep and mood changes during the menopause transition." },
