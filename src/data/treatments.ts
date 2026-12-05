@@ -3,6 +3,7 @@ import { DIGESTIVE_HEALTH_PAGES } from "./digestive-health";
 import { HEART_HEALTH_PAGES } from "./heart-health";
 import { METABOLIC_HEALTH_PAGES } from "./metabolic-health";
 import { SKIN_HEALTH_PAGES } from "./skin-health";
+import { NEUROLOGICAL_HEALTH_PAGES } from "./neurological-health";
 
 export type ConcernIcon =
   | "bone"
@@ -41,6 +42,7 @@ export const TREATMENTS: TreatmentCategory[] = [
   ...HEART_HEALTH_PAGES,
   ...METABOLIC_HEALTH_PAGES,
   ...SKIN_HEALTH_PAGES,
+  ...NEUROLOGICAL_HEALTH_PAGES,
   {
     slug: "vascular-health",
     name: "Vascular Health",
@@ -110,30 +112,6 @@ export const TREATMENTS: TreatmentCategory[] = [
     relatedTherapies: ["nasya", "shirodhara", "panchakarma"],
     seekUrgentCare:
       "Seek urgent medical care for the 'worst headache of your life', headache with weakness or confusion, very high or very low blood sugar, or heavy bleeding.",
-  },
-  {
-    slug: "neurological-pain-concerns",
-    name: "Neurological and Pain Concerns",
-    icon: "brain",
-    intro: "Consultations for sciatica, migraine, headaches and numbness or tingling.",
-    conditions: ["Sciatica", "Migraine", "Numbness / Tingling", "Frequent Headaches"],
-    h1: "Ayurvedic Consultation for Sciatica, Migraine & Nerve-related Discomfort",
-    seoTitle: "Ayurvedic Consultation for Sciatica & Migraine | BBETTER Ayurveda Hyderabad",
-    seoDescription:
-      "Consult MD Ayurveda doctors in Hyderabad about sciatica, migraine, frequent headaches and numbness or tingling. Kukatpally & Nallagandla clinics.",
-    body: [
-      "Radiating leg pain, recurring headaches and tingling can have many causes. Our doctors take a careful history, review any scans or neurologist reports, and look at triggers such as posture, sleep, screen time and stress.",
-      "Depending on the assessment, the doctor may suggest Ayurvedic medicines, routine guidance and, where suitable, therapies such as Kati Basti, Nasya or Shirodhara. Some symptoms need neurological evaluation first, and the doctor will advise you if so.",
-    ],
-    approach: [
-      "Detailed history and review of scans or reports",
-      "Identification of possible triggers",
-      "Individual recommendations, which may include therapies",
-      "Follow-up and referral where further evaluation is needed",
-    ],
-    relatedTherapies: ["kati-basti", "nasya", "shirodhara", "abhyanga"],
-    seekUrgentCare:
-      "Seek emergency care for a sudden severe headache, headache with fever and stiff neck, sudden weakness, slurred speech, or loss of bladder or bowel control.",
   },
   {
     slug: "mens-health",

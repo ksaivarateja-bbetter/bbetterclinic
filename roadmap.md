@@ -1,3 +1,8 @@
+# Neurological & Pain Concerns — Batch 6
+- [x] Preserve the existing neurological-pain-concerns category and add sciatica, back pain, neck pain, migraine, paralysis and neuropathy pages using the complete supplied content; no duplicate category or automatic therapy assignments.
+- [x] Verify 206 source items, all 30 FAQs, seven fully tappable mobile emergency actions, 21 desktop/tablet/mobile checks, production metadata, seven sitemap entries, 27 internal links and 13 booking CTAs; all 81 tests pass, preview build OK and 28 earlier-batch routes remain available. Final review report prepared without live leads, publication or deployment.
+- [ ] Obtain BBETTER doctor review and explicit publication approval; preview only, do not publish or deploy.
+
 # Skin Health — Batch 5
 - [x] Update the existing skin-health category and add psoriasis, eczema, acne and hair/scalp pages using the complete supplied content; no duplicate category or automatic therapy assignments.
 - [x] Verify 144 source items, all 20 FAQs, 15 desktop/tablet/mobile checks, 10 booking clicks, production metadata, five sitemap entries and 23 previous-batch routes; all 75 tests pass, preview build OK and integrations unchanged. Final review report prepared without live leads, publication or deployment.

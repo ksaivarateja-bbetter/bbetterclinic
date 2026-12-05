@@ -53,8 +53,8 @@ export const HEALTH_CONCERNS: HealthConcern[] = [
   // Joint & Bone
   { slug: "knee-pain", name: "Knee Pain", category: "joint-bone", page: "knee-pain", short: "Assessment of knee pain and stiffness, with therapies such as Janu Basti considered where suitable." },
   { slug: "joint-pain", name: "Joint Pain", category: "joint-bone", page: "joint-pain", short: "Consultation for aching or stiff joints, looking at activity, diet and any existing reports." },
-  { slug: "lower-back-pain", name: "Lower Back Pain", category: "joint-bone", page: J, short: "Evaluation of lower back discomfort, posture and routine, with Kati Basti considered if appropriate." },
-  { slug: "neck-cervical-pain", name: "Neck / Cervical Pain", category: "joint-bone", page: J, short: "Consultation for neck stiffness and cervical discomfort, including work posture and screen habits." },
+  { slug: "lower-back-pain", name: "Lower Back Pain", category: "joint-bone", page: "back-pain", short: "Evaluation of lower back discomfort, posture and routine, with Kati Basti considered if appropriate." },
+  { slug: "neck-cervical-pain", name: "Neck / Cervical Pain", category: "joint-bone", page: "neck-pain", short: "Consultation for neck stiffness and cervical discomfort, including work posture and screen habits." },
   { slug: "shoulder-pain", name: "Shoulder Pain", category: "joint-bone", page: J, short: "Assessment of shoulder pain and restricted movement, alongside any scans you already have." },
   { slug: "muscle-stiffness", name: "Muscle Stiffness", category: "joint-bone", page: J, short: "Guidance for muscle tightness and stiffness, with Abhyanga considered where suitable." },
   { slug: "osteoarthritis", name: "Osteoarthritis", category: "joint-bone", page: "osteoarthritis", short: "Supportive consultation for osteoarthritis symptoms, focused on comfort, mobility and routine." },
@@ -93,9 +93,9 @@ export const HEALTH_CONCERNS: HealthConcern[] = [
   { slug: "skin-discoloration-spots", name: "Skin Discoloration / Spots", category: "skin", page: S, short: "Assessment of uneven pigmentation and spots; some changes need a dermatologist's review." },
 
   // Neurological & Pain
-  { slug: "sciatica", name: "Sciatica", category: "neuro-pain", page: N, short: "Assessment of radiating leg pain, with Kati Basti and other therapies considered where suitable." },
-  { slug: "migraine", name: "Migraine", category: "neuro-pain", page: N, short: "Consultation to understand migraine triggers, sleep and routine, with therapies such as Nasya if suitable." },
-  { slug: "numbness-tingling", name: "Numbness / Tingling", category: "neuro-pain", page: N, short: "Initial assessment of numbness or tingling; some causes need neurological tests first.", monitoring: true },
+  { slug: "sciatica", name: "Sciatica", category: "neuro-pain", page: "sciatica", short: "Assessment of radiating leg pain, with Kati Basti and other therapies considered where suitable." },
+  { slug: "migraine", name: "Migraine", category: "neuro-pain", page: "migraine", short: "Consultation to understand migraine triggers, sleep and routine, with therapies such as Nasya if suitable." },
+  { slug: "numbness-tingling", name: "Numbness / Tingling", category: "neuro-pain", page: "neuropathy", short: "Initial assessment of numbness or tingling; some causes need neurological tests first.", monitoring: true },
   { slug: "frequent-headaches", name: "Frequent Headaches", category: "neuro-pain", page: N, short: "Consultation for recurring headaches, looking at sleep, screen time, stress and diet." },
 
   // Sleep & Wellness
