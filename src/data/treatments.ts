@@ -4,6 +4,7 @@ import { HEART_HEALTH_PAGES } from "./heart-health";
 import { METABOLIC_HEALTH_PAGES } from "./metabolic-health";
 import { SKIN_HEALTH_PAGES } from "./skin-health";
 import { NEUROLOGICAL_HEALTH_PAGES } from "./neurological-health";
+import { SLEEP_WELLNESS_PAGES } from "./sleep-wellness";
 
 export type ConcernIcon =
   | "bone"
@@ -43,6 +44,7 @@ export const TREATMENTS: TreatmentCategory[] = [
   ...METABOLIC_HEALTH_PAGES,
   ...SKIN_HEALTH_PAGES,
   ...NEUROLOGICAL_HEALTH_PAGES,
+  ...SLEEP_WELLNESS_PAGES,
   {
     slug: "vascular-health",
     name: "Vascular Health",

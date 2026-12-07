@@ -17,6 +17,8 @@ import { getSkinHealthPage } from "@/data/skin-health";
 import { SkinHealthPage } from "@/components/site/SkinHealthPage";
 import { getNeurologicalHealthPage } from "@/data/neurological-health";
 import { NeurologicalHealthPage } from "@/components/site/NeurologicalHealthPage";
+import { getSleepWellnessPage } from "@/data/sleep-wellness";
+import { SleepWellnessPage } from "@/components/site/SleepWellnessPage";
 import { Button } from "@/components/ui/button";
 import { MedicalNote, PageHeader, Section, SectionHeading } from "@/components/site/Blocks";
 import { DoctorCard, TherapyCard } from "@/components/site/Cards";
@@ -45,6 +47,7 @@ export const Route = createFileRoute("/treatments/$slug")({
           ...(t.slug !== "metabolic-health" && getMetabolicHealthPage(t.slug) ? [{ name: "Metabolic Health", path: "/treatments/metabolic-health" }] : []),
           ...(t.slug !== "skin-health" && getSkinHealthPage(t.slug) ? [{ name: "Skin Health", path: "/treatments/skin-health" }] : []),
           ...(t.slug !== "neurological-pain-concerns" && getNeurologicalHealthPage(t.slug) ? [{ name: "Neurological & Pain Concerns", path: "/treatments/neurological-pain-concerns" }] : []),
+          ...(t.slug !== "sleep-general-wellness" && getSleepWellnessPage(t.slug) ? [{ name: "Sleep & General Wellness", path: "/treatments/sleep-general-wellness" }] : []),
           { name: t.name, path: `/treatments/${t.slug}` },
         ]),
       ],
@@ -70,6 +73,8 @@ function TreatmentPage() {
   if (skinPage) return <SkinHealthPage page={skinPage} />;
   const neurologicalPage = getNeurologicalHealthPage(t.slug);
   if (neurologicalPage) return <NeurologicalHealthPage page={neurologicalPage} />;
+  const sleepPage = getSleepWellnessPage(t.slug);
+  if (sleepPage) return <SleepWellnessPage page={sleepPage} />;
 
   return (
     <>

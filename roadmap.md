@@ -1,3 +1,8 @@
+# Sleep & General Wellness — Batch 7
+- [x] Add the four requested URLs using exact supplied Word content, shared presentation and disclaimer, without changing legacy pages or integrations.
+- [x] Verify 96 original page-text/metadata items, three card descriptions, all 19 FAQs, 12 desktop/tablet/mobile checks, 17 booking clicks, 37 internal/card navigations, four sitemap entries, emergency actions and accessibility; all 87 tests pass, preview build OK, review report prepared.
+- [ ] Obtain qualified clinic review, branch-service verification and explicit publication approval; preview only, do not publish or deploy.
+
 # Neurological & Pain Concerns — Batch 6
 - [x] Preserve the existing neurological-pain-concerns category and add sciatica, back pain, neck pain, migraine, paralysis and neuropathy pages using the complete supplied content; no duplicate category or automatic therapy assignments.
 - [x] Verify 206 source items, all 30 FAQs, seven fully tappable mobile emergency actions, 21 desktop/tablet/mobile checks, production metadata, seven sitemap entries, 27 internal links and 13 booking CTAs; all 81 tests pass, preview build OK and 28 earlier-batch routes remain available. Final review report prepared without live leads, publication or deployment.

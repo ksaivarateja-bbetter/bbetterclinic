@@ -33,7 +33,7 @@ export const CONCERN_CATEGORIES: ConcernCategory[] = [
   { id: "metabolic", name: "Metabolic Health", icon: "gauge", page: "metabolic-health", intro: "Supportive care for diabetes, weight and thyroid concerns." },
   { id: "skin", name: "Skin Health", icon: "sparkles", page: "skin-health", intro: "Long-standing and recurring skin concerns." },
   { id: "neuro-pain", name: "Neurological & Pain Concerns", icon: "brain", page: "neurological-pain-concerns", intro: "Sciatica, migraine, headaches and tingling." },
-  { id: "sleep-wellness", name: "Sleep & General Wellness", icon: "moon", page: "lifestyle-wellness", intro: "Sleep, energy and everyday wellbeing." },
+  { id: "sleep-wellness", name: "Sleep & General Wellness", icon: "moon", page: "sleep-general-wellness", intro: "Sleep, energy and everyday wellbeing." },
   { id: "mens", name: "Men's Health", icon: "shield", page: "mens-health", intro: "Confidential prostate and sexual health consultations." },
   { id: "hair-womens", name: "Hair & Women's Health", icon: "flower", page: "hair-womens-health", intro: "Hair fall, PCOS, hormones, menopause and iron levels." },
 ];
@@ -45,7 +45,6 @@ const V = "vascular-health";
 const M = "metabolic-health";
 const S = "skin-health";
 const N = "neurological-pain-concerns";
-const W = "lifestyle-wellness";
 const MH = "mens-health";
 const HW = "hair-womens-health";
 
@@ -99,8 +98,8 @@ export const HEALTH_CONCERNS: HealthConcern[] = [
   { slug: "frequent-headaches", name: "Frequent Headaches", category: "neuro-pain", page: N, short: "Consultation for recurring headaches, looking at sleep, screen time, stress and diet." },
 
   // Sleep & Wellness
-  { slug: "insomnia", name: "Insomnia", category: "sleep-wellness", page: W, short: "Guidance on sleep routine and stress, with Shirodhara or Abhyanga considered where suitable." },
-  { slug: "low-energy-fatigue", name: "Low Energy / Fatigue", category: "sleep-wellness", page: W, short: "A review of sleep, diet and routine; blood tests may be advised to rule out other causes." },
+  { slug: "insomnia", name: "Insomnia", category: "sleep-wellness", page: "sleep-disturbances", short: "Guidance on sleep routine and stress, with Shirodhara or Abhyanga considered where suitable." },
+  { slug: "low-energy-fatigue", name: "Low Energy / Fatigue", category: "sleep-wellness", page: "fatigue", short: "A review of sleep, diet and routine; blood tests may be advised to rule out other causes." },
 
   // Men's
   { slug: "prostate-problems", name: "Prostate Problems", category: "mens", page: MH, short: "Confidential, supportive consultation alongside urological evaluation and follow-up.", monitoring: true },
