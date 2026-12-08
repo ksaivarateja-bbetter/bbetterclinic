@@ -5,6 +5,7 @@ import { METABOLIC_HEALTH_PAGES } from "./metabolic-health";
 import { SKIN_HEALTH_PAGES } from "./skin-health";
 import { NEUROLOGICAL_HEALTH_PAGES } from "./neurological-health";
 import { SLEEP_WELLNESS_PAGES } from "./sleep-wellness";
+import { MENS_HEALTH_PAGES } from "./mens-health";
 
 export type ConcernIcon =
   | "bone"
@@ -45,6 +46,7 @@ export const TREATMENTS: TreatmentCategory[] = [
   ...SKIN_HEALTH_PAGES,
   ...NEUROLOGICAL_HEALTH_PAGES,
   ...SLEEP_WELLNESS_PAGES,
+  ...MENS_HEALTH_PAGES,
   {
     slug: "vascular-health",
     name: "Vascular Health",
@@ -114,32 +116,6 @@ export const TREATMENTS: TreatmentCategory[] = [
     relatedTherapies: ["nasya", "shirodhara", "panchakarma"],
     seekUrgentCare:
       "Seek urgent medical care for the 'worst headache of your life', headache with weakness or confusion, very high or very low blood sugar, or heavy bleeding.",
-  },
-  {
-    slug: "mens-health",
-    name: "Men's Health",
-    icon: "shield",
-    intro: "Private consultations for prostate and sexual health concerns.",
-    conditions: ["Prostate Problems", "Sexual Health Concerns"],
-    h1: "Confidential Ayurvedic Consultation for Men's Health",
-    seoTitle: "Ayurvedic Men's Health Consultation | BBETTER Ayurveda Hyderabad",
-    seoDescription:
-      "Confidential Ayurvedic consultations for prostate and sexual health concerns with experienced doctors at BBETTER Ayurveda, Kukatpally & Nallagandla.",
-    body: [
-      "Many men delay discussing urinary or sexual health concerns. Consultations are private and respectful. The doctor will ask about your symptoms, general health, sleep, stress and any medicines you take.",
-      "Recommendations may include diet and routine guidance and, where suitable, Ayurvedic medicines. Some symptoms need urological evaluation, and the doctor will advise this where appropriate.",
-    ],
-    approach: [
-      "Confidential history and review of any PSA or other reports",
-      "General health, sleep and stress assessment",
-      "Individual, supportive recommendations",
-      "Referral to a urologist where needed",
-    ],
-    relatedTherapies: ["abhyanga", "panchakarma"],
-    monitoringNote:
-      "Prostate symptoms should be evaluated by a urologist. Please continue any prescribed treatment and follow-up tests.",
-    seekUrgentCare:
-      "Seek urgent medical care if you cannot pass urine, see blood in your urine, or have severe pain with fever.",
   },
   {
     slug: "hair-womens-health",

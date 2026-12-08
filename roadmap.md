@@ -1,3 +1,8 @@
+# Men’s Health — Batch 8
+- [x] Update the existing category and add two condition pages from the exact Word content, without changing previous batches or integrations.
+- [x] Verify 73 page-text items, all 17 FAQs, nine desktop/tablet/mobile layouts, 18 booking clicks, 21 internal/keyboard navigations, nine emergency/accessibility checks, three metadata/sitemap entries and unchanged contact links; all 93 tests pass, preview build OK, report prepared.
+- [ ] Obtain qualified doctor review, verified privacy practices and explicit publication approval; preview only, do not publish or deploy.
+
 # Sleep & General Wellness — Batch 7
 - [x] Add the four requested URLs using exact supplied Word content, shared presentation and disclaimer, without changing legacy pages or integrations.
 - [x] Verify 96 original page-text/metadata items, three card descriptions, all 19 FAQs, 12 desktop/tablet/mobile checks, 17 booking clicks, 37 internal/card navigations, four sitemap entries, emergency actions and accessibility; all 87 tests pass, preview build OK, review report prepared.
