@@ -1,3 +1,8 @@
+# Hair & Women’s Health — Batch 9
+- [x] Preserve the category URL and add four condition destinations using exact supplied Word text, shared presentation and the existing medical disclaimer.
+- [x] Verify 133 original Word text/SEO items, all 25 FAQs, 15 desktop/tablet/mobile layouts, 30 booking clicks, 40 internal clicks, four keyboard card navigations, 12 emergency actions, five metadata/sitemap entries and unchanged contacts; 101 tests pass, preview build OK, report prepared without submitting leads.
+- [ ] Obtain qualified doctor review, branch-service verification and explicit publication approval; preview only, do not publish or deploy.
+
 # Men’s Health — Batch 8
 - [x] Update the existing category and add two condition pages from the exact Word content, without changing previous batches or integrations.
 - [x] Verify 73 page-text items, all 17 FAQs, nine desktop/tablet/mobile layouts, 18 booking clicks, 21 internal/keyboard navigations, nine emergency/accessibility checks, three metadata/sitemap entries and unchanged contact links; all 93 tests pass, preview build OK, report prepared.

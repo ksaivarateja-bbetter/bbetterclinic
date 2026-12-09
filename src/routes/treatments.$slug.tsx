@@ -21,6 +21,8 @@ import { getSleepWellnessPage } from "@/data/sleep-wellness";
 import { SleepWellnessPage } from "@/components/site/SleepWellnessPage";
 import { getMensHealthPage } from "@/data/mens-health";
 import { MensHealthPage } from "@/components/site/MensHealthPage";
+import { getHairWomensHealthPage } from "@/data/hair-womens-health";
+import { HairWomensHealthPage } from "@/components/site/HairWomensHealthPage";
 import { Button } from "@/components/ui/button";
 import { MedicalNote, PageHeader, Section, SectionHeading } from "@/components/site/Blocks";
 import { DoctorCard, TherapyCard } from "@/components/site/Cards";
@@ -51,6 +53,7 @@ export const Route = createFileRoute("/treatments/$slug")({
           ...(t.slug !== "neurological-pain-concerns" && getNeurologicalHealthPage(t.slug) ? [{ name: "Neurological & Pain Concerns", path: "/treatments/neurological-pain-concerns" }] : []),
           ...(t.slug !== "sleep-general-wellness" && getSleepWellnessPage(t.slug) ? [{ name: "Sleep & General Wellness", path: "/treatments/sleep-general-wellness" }] : []),
           ...(t.slug !== "mens-health" && getMensHealthPage(t.slug) ? [{ name: "Men’s Health", path: "/treatments/mens-health" }] : []),
+          ...(t.slug !== "hair-womens-health" && getHairWomensHealthPage(t.slug) ? [{ name: "Hair & Women’s Health", path: "/treatments/hair-womens-health" }] : []),
           { name: t.name, path: `/treatments/${t.slug}` },
         ]),
       ],
@@ -80,6 +83,8 @@ function TreatmentPage() {
   if (sleepPage) return <SleepWellnessPage page={sleepPage} />;
   const mensPage = getMensHealthPage(t.slug);
   if (mensPage) return <MensHealthPage page={mensPage} />;
+  const hairWomensPage = getHairWomensHealthPage(t.slug);
+  if (hairWomensPage) return <HairWomensHealthPage page={hairWomensPage} />;
 
   return (
     <>

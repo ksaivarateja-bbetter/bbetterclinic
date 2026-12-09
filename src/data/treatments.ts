@@ -6,6 +6,7 @@ import { SKIN_HEALTH_PAGES } from "./skin-health";
 import { NEUROLOGICAL_HEALTH_PAGES } from "./neurological-health";
 import { SLEEP_WELLNESS_PAGES } from "./sleep-wellness";
 import { MENS_HEALTH_PAGES } from "./mens-health";
+import { HAIR_WOMENS_HEALTH_PAGES } from "./hair-womens-health";
 
 export type ConcernIcon =
   | "bone"
@@ -117,32 +118,7 @@ export const TREATMENTS: TreatmentCategory[] = [
     seekUrgentCare:
       "Seek urgent medical care for the 'worst headache of your life', headache with weakness or confusion, very high or very low blood sugar, or heavy bleeding.",
   },
-  {
-    slug: "hair-womens-health",
-    name: "Hair and Women's Health",
-    icon: "flower",
-    intro: "Consultations for hair loss, PCOS, hormonal balance, menopause and iron deficiency.",
-    conditions: ["Hair Loss", "PCOS", "Hormonal Imbalance", "Menopause Symptoms", "Iron Deficiency"],
-    h1: "Ayurvedic Consultation for Hair & Women's Health",
-    seoTitle: "Ayurvedic Consultation for PCOS, Hair Loss & Menopause | BBETTER Ayurveda Hyderabad",
-    seoDescription:
-      "Consult MD Ayurveda doctors about hair loss, PCOS, hormonal imbalance, menopause symptoms and iron deficiency at BBETTER Ayurveda, Hyderabad.",
-    body: [
-      "Hair fall, irregular cycles, hormonal changes and low energy are often connected with diet, sleep, stress and nutrition. The doctor reviews your history, cycle pattern and any blood reports such as haemoglobin, thyroid or hormone levels.",
-      "Recommendations may include diet and routine guidance, Ayurvedic medicines and, where suitable, therapies such as Nasya or Shirodhara. Ayurvedic care is offered alongside, not instead of, your gynaecologist's advice.",
-    ],
-    approach: [
-      "History, cycle pattern and review of blood reports",
-      "Nutrition, sleep and stress assessment",
-      "Individual recommendations, which may include therapies",
-      "Follow-up and coordination with your gynaecologist where needed",
-    ],
-    relatedTherapies: ["nasya", "shirodhara", "abhyanga"],
-    monitoringNote:
-      "Iron deficiency and hormonal conditions need blood tests and medical follow-up. Please continue prescribed iron, hormone or other medicines unless your treating doctor advises otherwise.",
-    seekUrgentCare:
-      "Seek urgent medical care for very heavy bleeding, fainting, severe breathlessness or bleeding after menopause.",
-  },
+  ...HAIR_WOMENS_HEALTH_PAGES,
 ];
 
 export const getTreatment = (slug: string) => TREATMENTS.find((t) => t.slug === slug);
