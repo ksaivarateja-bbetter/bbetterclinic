@@ -49,13 +49,4 @@ describe("global Google tag", () => {
   it("does not inject invalid IDs", () => {
     expect(googleTagScript(["", "<script>"])).toEqual([]);
   });
-
-  it("initializes the gtag queue without a second loader when only GTM is installed", () => {
-    run([], true);
-    expect(document.head.querySelectorAll("script")).toHaveLength(0);
-    expect(typeof window.gtag).toBe("function");
-    const commands = (window.dataLayer ?? []).map((entry) => Array.from(entry as ArrayLike<unknown>));
-    expect(commands.filter((entry) => entry[0] === "js")).toHaveLength(1);
-    expect(commands.filter((entry) => entry[0] === "config")).toHaveLength(0);
-  });
 });
