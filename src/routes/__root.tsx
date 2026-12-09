@@ -16,6 +16,8 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { FloatingActions } from "@/components/site/FloatingActions";
 import { ANALYTICS } from "@/config/integrations";
+import { GOOGLE_TAG_ID } from "@/config/google-tag";
+import { googleTagScript } from "@/lib/google-tag";
 import { Button } from "@/components/ui/button";
 
 function NotFoundComponent() {
@@ -73,22 +75,16 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 function analyticsScripts() {
+  const tags = googleTagScript([ANALYTICS.ga4Id, GOOGLE_TAG_ID], Boolean(ANALYTICS.gtmId));
   if (ANALYTICS.gtmId) {
     return [
       {
         children: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${ANALYTICS.gtmId}');`,
       },
+      ...tags,
     ];
   }
-  if (ANALYTICS.ga4Id) {
-    return [
-      { src: `https://www.googletagmanager.com/gtag/js?id=${ANALYTICS.ga4Id}`, async: true },
-      {
-        children: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${ANALYTICS.ga4Id}',{anonymize_ip:true});`,
-      },
-    ];
-  }
-  return [];
+  return tags;
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({

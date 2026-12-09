@@ -28,4 +28,5 @@
 - Appointment validation is shared in `src/lib/appointment.ts` (client + server); `src/lib/appointment.functions.ts` forwards leads to a Google Apps Script web app using server secrets `APPS_SCRIPT_URL` and `APPS_SCRIPT_SECRET`. Script source: `docs/google-apps-script.gs`. Why: no credentials in the browser; success shown only after the sheet confirms.
 - Appointment doctor query parameters only preselect the branch; submission strips doctor input and Apps Script writes a blank Doctor cell. Why: preserve existing booking links and sheet structure without requiring doctor selection.
 - Analytics go through `trackEvent` in `src/lib/analytics.ts`, which only forwards branch/doctor/location ids. Why: never send patient data to analytics.
+- Global Google tag setup uses `src/lib/google-tag.ts` and the public ID in `src/config/google-tag.ts`; preserve existing queues, configured IDs and loaders. Why: avoid duplicate tracking and keep external hosting independent of private environment settings.
 - Page metadata uses the `seo()` helper in `src/lib/seo.ts`; canonical URLs need `VITE_SITE_URL`. Why: unique per-page tags from one place.

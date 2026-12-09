@@ -1,3 +1,8 @@
+# Google tag installation
+- [x] Configure the supplied public ID in the global head while preserving existing tracking, content and integrations.
+- [x] Verify clean preview build/type checks, 105 passing tests, three page loads and client-side booking navigation without duplicate tracking.
+- [ ] Confirm GitHub main synchronization and Vercel Ready status; waits on platform synchronization after this turn and deployment access.
+
 # Hair & Women’s Health — Batch 9
 - [x] Preserve the category URL and add four condition destinations using exact supplied Word text, shared presentation and the existing medical disclaimer.
 - [x] Verify 133 original Word text/SEO items, all 25 FAQs, 15 desktop/tablet/mobile layouts, 30 booking clicks, 40 internal clicks, four keyboard card navigations, 12 emergency actions, five metadata/sitemap entries and unchanged contacts; 101 tests pass, preview build OK, report prepared without submitting leads.
