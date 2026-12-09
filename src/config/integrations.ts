@@ -12,13 +12,23 @@
  *
  * Analytics (public IDs, safe in the browser)
  * -------------------------------------------
- *   - VITE_GTM_ID                 e.g. "GTM-XXXXXXX"  (leave empty to disable)
- *   - VITE_GA4_ID                 e.g. "G-XXXXXXXXXX" (used only when GTM is not set)
+ *   - VITE_GTM_ID                 optional "GTM-XXXXXXX" override; defaults to the public container
+ *   - VITE_GA4_ID                 e.g. "G-XXXXXXXXXX" (configured beside the container, no second loader)
  *   - VITE_GSC_VERIFICATION       Google Search Console HTML-tag verification token
  */
 
+import { GOOGLE_TAG_MANAGER_ID } from "@/config/google-tag";
+
+const GTM_ID = /^GTM-[A-Z0-9]+$/;
+
+function resolveGtmId() {
+  const fromEnv = (import.meta.env['VITE_GTM_ID'] as string | undefined)?.trim() ?? "";
+  if (GTM_ID.test(fromEnv)) return fromEnv;
+  return GTM_ID.test(GOOGLE_TAG_MANAGER_ID) ? GOOGLE_TAG_MANAGER_ID : "";
+}
+
 export const ANALYTICS = {
-  gtmId: (import.meta.env['VITE_GTM_ID'] as string | undefined) ?? "",
+  gtmId: resolveGtmId(),
   ga4Id: (import.meta.env['VITE_GA4_ID'] as string | undefined) ?? "",
   searchConsoleVerification: (import.meta.env['VITE_GSC_VERIFICATION'] as string | undefined) ?? "",
 };

@@ -16,7 +16,6 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { FloatingActions } from "@/components/site/FloatingActions";
 import { ANALYTICS } from "@/config/integrations";
-import { GOOGLE_TAG_ID } from "@/config/google-tag";
 import { googleTagScript } from "@/lib/google-tag";
 import { Button } from "@/components/ui/button";
 
@@ -75,7 +74,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 function analyticsScripts() {
-  const tags = googleTagScript([ANALYTICS.ga4Id, GOOGLE_TAG_ID], Boolean(ANALYTICS.gtmId));
+  const tags = googleTagScript([ANALYTICS.ga4Id], Boolean(ANALYTICS.gtmId));
   if (ANALYTICS.gtmId) {
     return [
       {
