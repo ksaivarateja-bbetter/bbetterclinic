@@ -61,7 +61,7 @@ function PostPage() {
             <h1 className="mt-4 text-4xl leading-tight md:text-6xl">{p.title}</h1>
             <div className="mt-6 flex flex-wrap gap-x-6 gap-y-1 text-sm text-muted-foreground">
               <span>By {p.author}</span>
-              <span>Medical reviewer: {p.medicalReviewer ?? "Pending review by a BBETTER Ayurveda doctor"}</span>
+              {p.medicalReviewer && <span>Medical reviewer: {p.medicalReviewer}</span>}
               <time dateTime={p.publishedAt}>{formatDate(p.publishedAt)}</time>
               <span>{p.readMinutes} min read</span>
             </div>

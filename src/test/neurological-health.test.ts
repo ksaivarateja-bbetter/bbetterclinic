@@ -63,7 +63,7 @@ describe("Batch 6 routes and medical safeguards", () => {
     for (const page of NEUROLOGICAL_HEALTH_PAGES) {
       if (page.slug !== "neurological-pain-concerns") expect([page.seoTitle, page.seoDescription]).toEqual(EXPECTED_METADATA[page.slug as keyof typeof EXPECTED_METADATA]);
       const metadata = seo({ title: page.seoTitle, description: page.seoDescription, path: `/treatments/${page.slug}` });
-      const url = `https://bbetterclinic.vercel.app/treatments/${page.slug}`;
+      const url = `https://www.bbetterayurvedaclinics.com/treatments/${page.slug}`;
       expect(metadata.links).toEqual([{ rel: "canonical", href: url }]);
       expect(metadata.meta.find((tag) => "property" in tag && tag.property === "og:url")?.content).toBe(url);
     }

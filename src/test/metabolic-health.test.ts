@@ -33,7 +33,7 @@ describe("Batch 4 destination and suitability rules", () => {
   it("uses self-referencing canonical and Open Graph URLs on the confirmed production domain", () => {
     for (const page of METABOLIC_HEALTH_PAGES) {
       const metadata = seo({ title: page.seoTitle, description: page.seoDescription, path: `/treatments/${page.slug}` });
-      const url = `https://bbetterclinic.vercel.app/treatments/${page.slug}`;
+      const url = `https://www.bbetterayurvedaclinics.com/treatments/${page.slug}`;
       expect(metadata.links).toEqual([{ rel: "canonical", href: url }]);
       expect(metadata.meta.find((tag) => "property" in tag && tag.property === "og:url")?.content).toBe(url);
     }

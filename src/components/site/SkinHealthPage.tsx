@@ -57,7 +57,6 @@ export function SkinHealthPage({ page }: { page: SkinHealthContent }) {
           {page.faqs.map((faq) => <div key={faq.q}><h3>{faq.q}</h3><p>{faq.a}</p></div>)}
         </article>
         <aside className="space-y-6 lg:sticky lg:top-28 lg:self-start">
-          <MedicalNote><p><strong>Pending doctor review.</strong> Medical content requires BBETTER doctor review before publication.</p></MedicalNote>
           <div className="border-t pt-6">
             <h2 className="text-2xl">Related concerns</h2>
             <ul className="mt-4 space-y-3 text-sm">

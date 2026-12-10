@@ -42,7 +42,7 @@ describe("Batch 9 navigation and care safeguards", () => {
   });
   it("self-references the requested production domain", () => {
     for (const page of HAIR_WOMENS_HEALTH_PAGES) {
-      const url = `https://bbetterclinic.vercel.app/treatments/${page.slug}`;
+      const url = `https://www.bbetterayurvedaclinics.com/treatments/${page.slug}`;
       const metadata = seo({ title: page.seoTitle, description: page.seoDescription, path: `/treatments/${page.slug}` });
       expect(metadata.links).toEqual([{ rel: "canonical", href: url }]);
       expect(metadata.meta.find((tag) => "property" in tag && tag.property === "og:url")?.content).toBe(url);

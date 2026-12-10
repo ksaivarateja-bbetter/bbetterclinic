@@ -106,7 +106,7 @@ function TreatmentsPage() {
         </div>
 
         <p className="mt-10 text-xs leading-relaxed text-muted-foreground">
-          Descriptions are for general information and are pending review by our doctors. For diabetes, blood pressure,
+          Descriptions are for general information. For diabetes, blood pressure,
           thyroid, fatty liver, iron deficiency and heart-related concerns, please continue regular monitoring with your
           physician and do not stop prescribed medicines.
         </p>
