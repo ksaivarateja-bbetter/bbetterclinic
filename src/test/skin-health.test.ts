@@ -44,7 +44,7 @@ describe("Batch 5 routes and medical safeguards", () => {
     for (const page of SKIN_HEALTH_PAGES) {
       if (page.slug !== "skin-health") expect([page.seoTitle, page.seoDescription]).toEqual(expected[page.slug as keyof typeof expected]);
       const metadata = seo({ title: page.seoTitle, description: page.seoDescription, path: `/treatments/${page.slug}` });
-      const url = `https://bbetterclinic.vercel.app/treatments/${page.slug}`;
+      const url = `https://www.bbetterayurvedaclinics.com/treatments/${page.slug}`;
       expect(metadata.links).toEqual([{ rel: "canonical", href: url }]);
       expect(metadata.meta.find((tag) => "property" in tag && tag.property === "og:url")?.content).toBe(url);
     }

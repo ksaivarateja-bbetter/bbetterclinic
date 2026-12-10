@@ -30,7 +30,7 @@ describe("Batch 2 digestive destinations", () => {
   it("uses self-referencing confirmed production SEO URLs", () => {
     for (const page of DIGESTIVE_HEALTH_PAGES) {
       const metadata = seo({ title: page.seoTitle, description: page.seoDescription, path: `/treatments/${page.slug}` });
-      const url = `https://bbetterclinic.vercel.app/treatments/${page.slug}`;
+      const url = `https://www.bbetterayurvedaclinics.com/treatments/${page.slug}`;
       expect(metadata.links).toEqual([{ rel: "canonical", href: url }]);
       expect(metadata.meta.find((tag) => "property" in tag && tag.property === "og:url")?.content).toBe(url);
     }

@@ -3,7 +3,7 @@ import { SITE } from "@/config/site";
 import { JOINT_HEALTH_PAGES } from "@/data/joint-health";
 import { seo } from "@/lib/seo";
 
-const PRODUCTION_ORIGIN = "https://bbetterclinic.vercel.app";
+const PRODUCTION_ORIGIN = "https://www.bbetterayurvedaclinics.com";
 
 describe("production SEO URLs", () => {
   it("uses the confirmed production domain", () => {

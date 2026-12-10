@@ -32,7 +32,7 @@ describe("Batch 8 navigation and medical safety", () => {
   });
   it("self-references the confirmed production domain", () => {
     for (const page of MENS_HEALTH_PAGES) {
-      const url = `https://bbetterclinic.vercel.app/treatments/${page.slug}`;
+      const url = `https://www.bbetterayurvedaclinics.com/treatments/${page.slug}`;
       const metadata = seo({ title: page.seoTitle, description: page.seoDescription, path: `/treatments/${page.slug}` });
       expect(metadata.links).toEqual([{ rel: "canonical", href: url }]);
       expect(metadata.meta.find((tag) => "property" in tag && tag.property === "og:url")?.content).toBe(url);

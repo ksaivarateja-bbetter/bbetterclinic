@@ -9,7 +9,7 @@ export const SITE = {
   region: "Telangana",
   country: "IN",
   /** Confirmed production website address, without a trailing slash. */
-  url: (import.meta.env['VITE_SITE_URL'] as string | undefined)?.replace(/\/$/, "") || "https://bbetterclinic.vercel.app",
+  url: (import.meta.env['VITE_SITE_URL'] as string | undefined)?.replace(/\/$/, "") || "https://www.bbetterayurvedaclinics.com",
   phoneDisplay: "+91 92475 34449",
   phoneE164: "+919247534449",
   telHref: "tel:+919247534449",

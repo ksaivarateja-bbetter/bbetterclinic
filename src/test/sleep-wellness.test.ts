@@ -41,7 +41,7 @@ describe("Batch 7 navigation and care rules", () => {
   it("self-references the confirmed production domain for all four canonical and Open Graph URLs", () => {
     for (const page of SLEEP_WELLNESS_PAGES) {
       const metadata = seo({ title: page.seoTitle, description: page.seoDescription, path: `/treatments/${page.slug}` });
-      const url = `https://bbetterclinic.vercel.app/treatments/${page.slug}`;
+      const url = `https://www.bbetterayurvedaclinics.com/treatments/${page.slug}`;
       expect(metadata.links).toEqual([{ rel: "canonical", href: url }]);
       expect(metadata.meta.find((tag) => "property" in tag && tag.property === "og:url")?.content).toBe(url);
     }
