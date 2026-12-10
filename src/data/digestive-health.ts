@@ -211,7 +211,6 @@ export const DIGESTIVE_HEALTH_PAGES: DigestiveHealthContent[] = [
     "ctaTitle": "Take the first step towards understanding your digestive health.",
     "ctaParagraphs": [
       "Book a consultation with BBETTER Ayurveda.",
-      "PART 2 – INDIVIDUAL CONDITION PAGES"
     ],
     "conditionCards": [
       {
